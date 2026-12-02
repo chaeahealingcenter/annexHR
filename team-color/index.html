@@ -48,7 +48,7 @@
   .scale{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
   .scale button{min-height:56px;border-radius:12px;border:1px solid var(--line);background:var(--paper);font:inherit;font-size:14px;color:var(--ink);cursor:pointer;padding:8px 6px;line-height:1.3;transition:background .15s,border-color .15s,transform .15s}
   .scale button:hover{border-color:var(--lav);background:var(--lav-soft)}
-  .scale button.on{background:var(--lav);border-color:var(--lav);color:#fff}
+  .scale button.on{background:var(--lav);border-color:var(--lav);color:#fff;transition:none}
   .nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
   .link{background:none;border:0;color:var(--ink-2);font:inherit;font-size:14px;cursor:pointer;padding:6px 2px;text-decoration:underline;text-underline-offset:3px}
   /* result */
@@ -288,7 +288,7 @@ $('#scale').addEventListener('click',(e)=>{
   const b=e.target.closest('button'); if(!b) return;
   answers[order[idx]] = +b.dataset.v;
   [...$('#scale').children].forEach(x=>x.classList.toggle('on', x===b));
-  setTimeout(()=>{ if(idx<order.length-1){ idx++; render(); } else { finish(); } }, 180);
+  setTimeout(()=>{ if(idx<order.length-1){ idx++; render(); } else { finish(); } }, 320);
 });
 $('#prevBtn').onclick=()=>{ if(idx>0){ idx--; render(); } };
 $('#restartBtn').onclick=start;
