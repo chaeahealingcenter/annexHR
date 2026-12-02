@@ -733,3 +733,12 @@ body.mood-fullday{--mood-bg:#E4EAE8;--mood-title:#20302C;--mood-accent:#2F5A50}
 .icard--lead .instr{gap:clamp(16px,2.5vw,28px)}
 @media (max-width:860px){.icard--lead .instr{grid-template-columns:1fr}}
 @media (max-width:720px){.icard--lead{grid-template-columns:1fr}}
+
+/* 밝은 찾기 띠 (메인 상단용) */
+.finder-band--light{background:#E6F0EF;border-top:3px solid var(--teal);color:var(--ink)}
+.finder-band--light .wrap{padding-block:clamp(44px,5.5vw,68px)}
+.finder-band--light .kicker{color:var(--teal)}
+.finder-band--light .h{color:var(--navy)}
+.finder-band--light .cap{color:var(--muted);margin-top:14px}
+.finder-band--light .cap a{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.finder-band--light .fd{box-shadow:0 18px 40px -28px rgba(34,49,75,.45);border:0.5px solid var(--line)}
