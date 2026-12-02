@@ -675,3 +675,45 @@ body.mood-fullday{--mood-bg:#E4EAE8;--mood-title:#20302C;--mood-accent:#2F5A50}
 .region span{font-size:14px;color:var(--muted);line-height:1.65}
 
 .sec--tight{padding-block:clamp(40px,5vw,64px)}
+
+/* ── 3분 프로그램 찾기 ── */
+.finder-band .wrap{padding-block:clamp(48px,6vw,80px)}
+.finder-band .h{font-size:clamp(22px,3vw,32px);font-weight:600;letter-spacing:-.03em;line-height:1.35;max-width:720px;margin:0}
+.finder-band .cap{color:var(--on-navy-dim);margin-top:16px}
+.finder-band .cap a{color:#DDE4EE;text-decoration:underline;text-underline-offset:3px}
+.fd{background:var(--white);color:var(--ink);border-radius:var(--radius);padding:clamp(20px,3vw,30px);margin-top:24px;max-width:760px;box-shadow:0 20px 50px -30px rgba(0,0,0,.5)}
+.fd__top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.fd__step{font-size:13px;font-weight:600;color:var(--teal);letter-spacing:.04em;white-space:nowrap}
+.fd__bar{flex:1;height:4px;background:var(--line);border-radius:999px;overflow:hidden}
+.fd__bar i{display:block;height:100%;background:var(--teal);transition:width .4s cubic-bezier(.22,1,.36,1)}
+.fd__q{font-size:clamp(18px,2.2vw,22px);font-weight:600;letter-spacing:-.02em;margin:0 0 16px}
+.fd__opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.fd__opts{grid-template-columns:1fr}}
+.fd__opt{font-family:inherit;text-align:left;background:var(--white);border:1px solid var(--line-strong);border-radius:var(--radius-sm);padding:14px 16px;cursor:pointer;display:flex;flex-direction:column;gap:3px;transition:border-color .2s,background .2s}
+.fd__opt b{font-size:15.5px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.fd__opt span{font-size:13.5px;color:var(--muted);line-height:1.5}
+.fd__opt:hover{border-color:var(--navy);background:#F7F8FA}
+.fd__opt.is-on{border-color:var(--navy);box-shadow:0 0 0 1px var(--navy)}
+.fd__back{font-family:inherit;background:none;border:0;color:var(--muted);font-size:14px;cursor:pointer;margin-top:14px;padding:4px 0}
+.fd__back:hover{color:var(--navy)}
+.fd__res{display:flex;flex-direction:column;gap:12px}
+.fd__k{font-size:13px;font-weight:600;letter-spacing:.05em;color:var(--teal)}
+.fd__title{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.fd__title b{font-size:clamp(18px,2.4vw,24px);font-weight:600;letter-spacing:-.03em}
+.fd__why{font-size:15.5px;color:var(--muted);line-height:1.75;margin:0}
+.fd__kv{margin:4px 0 0;border-top:1px solid var(--line)}
+.fd__kv div{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.fd__kv dt{width:76px;flex:none;color:var(--muted);font-size:14px;margin:0}
+.fd__kv dd{margin:0;line-height:1.6}
+.fd__kv dd b{color:var(--navy)}
+.fd__notes{display:flex;flex-direction:column;gap:5px;margin:0}
+.fd__notes li{font-size:14px;color:var(--muted);line-height:1.6;padding-left:14px;position:relative}
+.fd__notes li::before{content:"·";position:absolute;left:2px;color:var(--teal);font-weight:600}
+.fd__acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:6px}
+.fd__again{font-family:inherit;background:none;border:0;color:var(--muted);font-size:14px;cursor:pointer;padding:6px 4px}
+.fd__again:hover{color:var(--navy)}
+.fd .cap{color:var(--muted);margin-top:4px}
+/* 띠(.promise) 의 큰 글꼴 규칙이 결과 카드 안 문단에 번지지 않게 */
+.finder-band .fd p{font-size:15.5px;line-height:1.75;max-width:none;letter-spacing:0;font-weight:400;color:var(--muted)}
+.finder-band .fd .cap{font-size:13.5px;margin-top:4px;color:var(--muted)}
+.finder-band .fd .cap a{color:var(--navy)}
