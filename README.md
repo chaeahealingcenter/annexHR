@@ -89,6 +89,16 @@ npx -y serve -l 5500 .
 ```
 `http://localhost:5500` 에서 확장자 없는 주소 그대로 열립니다. (파일을 더블클릭해 열면 `/assets/...` 절대 경로가 깨져 보입니다.)
 
+## 5. 소개서 PDF 다시 만들기
+
+소개서 원본은 `brochure/annexhr-brochure.html` 입니다(A4 2쪽, 나눔고딕은 구글 폰트에서 불러옴). 금액이나 문구를 바꾸면 이 HTML 을 고친 뒤 아래 명령으로 PDF 를 다시 뽑아 루트의 `annexhr-brochure.pdf` 를 덮어씁니다. 브라우저로 HTML 을 열어 2쪽 안에 들어가는지 먼저 확인하세요.
+
+```powershell
+& "C:Program Files (x86)MicrosoftEdgeApplicationmsedge.exe" --headless=new --disable-gpu --no-pdf-header-footer --virtual-time-budget=15000 --print-to-pdf="annexhr-brochure.pdf" "file:///<저장소 경로>/brochure/annexhr-brochure.html"
+```
+
+2026-12-02: 새 구조(찾기 테스트 안내, 프로그램별 주소, 12·30·50·100명 금액표, 소속 강사, 대표 사진, 저서 공저 표기)로 다시 만들었습니다.
+
 ---
 
 # 이전 운영 기록 (2026.10~11, 단일 페이지 시절)
