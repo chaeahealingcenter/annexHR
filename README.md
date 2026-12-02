@@ -21,7 +21,13 @@ annexhr-site/
 │   ├── kead.html              한국장애인고용공단
 │   ├── seoul-edu-training.html 서울시교육청 교육연수원
 │   ├── seoul-edu-neulbom.html 서울시교육청 늘봄지원실장 연수
-│   └── khnp.html              한국수력원자력 방사선보건원
+│   ├── khnp.html              한국수력원자력 방사선보건원
+│   ├── samsung-sdi.html       삼성SDI
+│   ├── nexon.html             넥슨코리아
+│   ├── hira.html              건강보험심사평가원
+│   ├── wonju-medical.html     강원특별자치도 원주의료원
+│   ├── gangwon-care.html      강원특별자치도 노인맞춤돌봄서비스
+│   └── jejuair.html           제주항공 서울본사   (12건 모두 상세 페이지 있음)
 ├── gangwon.html               강원 공공기관 연수 (원주 거점)  → /gangwon
 ├── instructors.html           대표강사 · 자격(접힘) · 강사진 체제 → /instructors
 ├── process.html               진행 절차 · 서류 · 견적 산출 · 결제 · FAQ 12 · 운영 원칙 → /process
