@@ -77,7 +77,7 @@ function _sheet() {
     sh = ss.insertSheet(SHEET_NAME);
     sh.appendRow(['접수일시','기관·기업명','담당자명','연락처','이메일',
                   '희망일정','진행지역','예상인원','희망시간','관심포맷','관심과정',
-                  '희망패키지','예상예산','기타요청','개인정보동의']);
+                  '희망패키지','예상예산','기타요청','개인정보동의','유입페이지']);
     sh.setFrozenRows(1);
   }
   return sh;
@@ -115,6 +115,7 @@ function _mailBody(d, now) {
           row('희망 패키지', d['희망패키지']) +
           row('예상 예산',  d['예상예산']) +
           row('기타 요청',  d['기타요청']) +
+          row('유입 페이지', d['유입페이지']) +
         '</table>' +
         '<p style="margin-top:16px;padding-top:14px;border-top:1px solid #E2E5EA;' +
         'color:#616B79;font-size:12.5px">' +
