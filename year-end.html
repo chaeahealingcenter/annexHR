@@ -15,7 +15,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ko_KR">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#22314B">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -251,7 +251,7 @@ td.per{color:var(--teal);font-weight:600}
 <main id="main">
 <section class="hero"><div class="wrap">
   <div class="stack g16">
-    <p class="hero__eyebrow">2026 송년회 · 2027 신년회 일정 접수 중</p>
+    <p class="hero__eyebrow" data-season-ye>2026 송년회 · 2027 신년회 일정 접수 중</p>
     <h1>회사 송년회·신년회,<br><span>술 대신 서로를 알아가는 2시간</span></h1>
     <p class="lead">컬러와 명리로 서로의 성향을 확인하고, 그 결과로 향수를 만들어 가져갑니다.<br>12~150명은 출강으로, 13명까지는 원주 센터 방문으로 진행합니다.</p>
     <div class="hero__cta">
@@ -450,6 +450,7 @@ td.per{color:var(--teal);font-weight:600}
   </div>
   <form class="card stack g16" id="yeForm" action="https://script.google.com/macros/s/AKfycbzBF2iKpgOw6CUH-ZdhiypC_lLYv22J1ddXCJO3E4UG5RAeR-9Ru-hHnAknF4yT8qRmyg/exec" method="POST">
     <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="hidden" name="유입페이지" value="/year-end">
     <input type="hidden" name="관심포맷" value="송년회·신년회">
     <input type="hidden" name="관심과정" id="yeCourse" value="">
     <div class="frow">
@@ -577,6 +578,10 @@ td.per{color:var(--teal);font-weight:600}
 if(!window.wcs_add) var wcs_add = {};
 wcs_add["wa"] = "2c49e708ffb0ba";
 if(window.wcs){ wcs_do(); }
+</script>
+<script>
+(function(){ var d=new Date(), Y=d.getFullYear(), M=d.getMonth()+1, el=document.querySelector("[data-season-ye]"); if(!el) return;
+  el.textContent = M>=9 ? Y+" 송년회 · "+(Y+1)+" 신년회 일정 접수 중" : M<=2 ? Y+" 신년회 · 시무식 일정 접수 중" : Y+" 송년회 일정 미리 접수 중"; })();
 </script>
 </body>
 </html>

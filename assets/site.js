@@ -97,9 +97,19 @@
   document.querySelectorAll('a[href*="talk.naver.com"]').forEach(function(a){ a.addEventListener("click", function(){ track("talk_click", {page: location.pathname}); }); });
   document.querySelectorAll('a[href$=".pdf"]').forEach(function(a){ a.addEventListener("click", function(){ track("brochure_download", {page: location.pathname}); }); });
 
-  /* ── 연도 ── */
+  /* ── 연도 · 시즌 문구 (손으로 안 바꿔도 날짜에 따라 바뀐다) ── */
+  var now = new Date(), Y = now.getFullYear(), M = now.getMonth() + 1, Qn = Math.ceil(M / 3);
   var yr = document.getElementById("yr");
-  if(yr) yr.textContent = new Date().getFullYear();
+  if(yr) yr.textContent = Y;
+  document.querySelectorAll("[data-season]").forEach(function(el){
+    var nq = Qn === 4 ? 1 : Qn + 1, ny = Qn === 4 ? Y + 1 : Y;
+    el.textContent = Y + " " + Qn + "분기 · " + ny + " " + nq + "분기 일정 접수 중";
+  });
+  document.querySelectorAll("[data-season-ye]").forEach(function(el){
+    el.textContent = M >= 9 ? Y + " 송년회 · " + (Y + 1) + " 신년회 일정 접수 중"
+                   : M <= 2 ? Y + " 신년회 · 시무식 일정 접수 중"
+                   : Y + " 송년회 일정 미리 접수 중";
+  });
 
   /* ═══ 문의 폼이 있는 페이지에서만 ═══ */
   var form = document.getElementById("inqForm");
