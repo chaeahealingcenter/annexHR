@@ -37,8 +37,8 @@
   .btn.ghost:hover{background:var(--lav-soft)}
   .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
   .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
-  .chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-2);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+  .chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--ink-2);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:2px 8px}
   .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
   /* quiz */
   .progress{height:6px;background:var(--lav-soft);border-radius:999px;overflow:hidden;margin:18px 0 6px}
@@ -66,7 +66,7 @@
   .colorcard dt{font-weight:600;margin-top:12px;font-size:15px}
   .colorcard dd{margin:4px 0 0}
   .qq{background:var(--lav-soft);border-radius:12px;padding:12px 16px;margin-top:14px;font-weight:500}
-  .cover{width:100%;border-radius:12px;margin:0 0 14px;display:block}
+  .cover{width:100%;max-height:220px;object-fit:cover;object-position:top;border-radius:12px;margin:0 0 14px;display:block}
   textarea{width:100%;min-height:84px;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:15px;resize:vertical;background:var(--paper);color:var(--ink)}
   .team-bars{margin-top:12px}
   .cta{background:var(--lav-soft);border:0;text-align:center;padding:28px 22px}
@@ -92,10 +92,11 @@
   <p class="muted">18개 행동 문장에 답하면 나의 팀 컬러 2가지가 나옵니다. 2분이면 끝나고, 답은 어디에도 저장되지 않습니다.</p>
   <div class="card">
     <p><strong>이 진단에서 컬러는 성격의 꼬리표가 아니라 행동을 돌아보는 언어입니다.</strong> 한 사람에게도 여러 컬러의 모습이 함께 나타납니다. 결과는 "내가 요즘 팀에서 자주 쓰는 방식"으로 읽어 주세요.</p>
-    <div class="chips" id="introChips"></div>
-    <div class="row">
+    <div class="row" style="margin-top:4px">
       <button class="btn primary" id="startBtn">진단 시작하기</button>
     </div>
+    <p class="fine" style="margin-top:16px;margin-bottom:0">아홉 가지 컬러</p>
+    <div class="chips" id="introChips"></div>
     <p class="fine">정식 진단은 "현재 우리 팀"과 "바라는 팀" 두 단계로 진행하고 팀 전체 리포트를 드립니다. 간이판은 개인의 현재 모습만 봅니다.</p>
   </div>
 </section>
@@ -135,7 +136,8 @@
     <h2>우리 팀은 어떤 컬러끼리 일하고 있을까요?</h2>
     <p>정식 진단은 "현재 우리 팀"과 "바라는 팀"을 따로 재고, 두 결과의 차이로 팀에 맞는 워크숍을 구성합니다. 2시간부터 반나절까지, 인원과 시간에 따라 맞춤 견적을 드립니다.</p>
     <a class="btn primary" id="ctaBtn" href="https://annexhr.co.kr/contact?fmt=%EC%84%B1%EA%B2%A9%EC%9C%A0%ED%98%95%EC%A7%84%EB%8B%A8" target="_blank" rel="noopener">아넥스HR교육원에 워크숍 문의하기</a>
-    <p class="fine">기업·기관 출강은 채아힐링센터의 기업교육 브랜드 아넥스HR교육원이 진행합니다 · 무료 견적 · 강의계획서 제공 · 전국 출강</p>
+    <p class="fine">무료 견적 · 강의계획서 제공 · 전국 출강</p>
+    <p class="fine" style="margin-top:2px">기업·기관 출강은 채아힐링센터의 기업교육 브랜드 아넥스HR교육원이 진행합니다.</p>
   </div>
 
   <div class="card" style="margin-top:16px">
@@ -153,7 +155,7 @@
 
 <footer>
   채아힐링센터 · 대표 정민경 · 강원특별자치도 원주시 입춘로 45 엔터비즈타워 B동 11층 1101호 · 0507-1431-7305 · chaeahealingcenter@gmail.com<br>
-  이 페이지는 답변을 저장하거나 전송하지 않습니다. 결과는 브라우저 안에서만 계산됩니다.
+  기업교육 브랜드 <a href="https://annexhr.co.kr/" style="color:var(--lav-deep)">아넥스HR교육원</a> · 이 페이지는 답변을 저장하거나 전송하지 않습니다. 결과는 브라우저 안에서만 계산됩니다.
 </footer>
 
 </div>
