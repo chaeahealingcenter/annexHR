@@ -195,7 +195,7 @@
   }
   function joinDates(f){
     var out = [], hid = f.querySelector('input[name="희망일정"][type="hidden"]');
-    ["1순위","2순위","3순위"].forEach(function(k){ var el = f.querySelector('[name="희망일정'+k+'"]'); if(el && el.value) out.push(k+" "+el.value); });
+    ["1순위","2순위","3순위"].forEach(function(k){ var el = f.querySelector('[name="희망일정'+k+'"]'), t = f.querySelector('[name="희망시각'+k+'"]'); if(el && el.value) out.push(k+" "+el.value+(t && t.value ? " "+t.value : "")); });
     if(hid) hid.value = out.join(" · ");
   }
   function buildInquiry(){
