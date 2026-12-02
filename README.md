@@ -68,7 +68,7 @@ GitHub Pages 는 `.html` 없는 주소도 그대로 열어 줍니다 (2026-12-02
 | 사례 상세 | `cases/*.html` — 사진(`.gallery`), 항목(`.kvlist`), 진행 흐름(`.curr`), 인용(`.quoteblk`) |
 | FAQ | `process.html` 의 `id="faq"` 와 `<head>` 의 FAQPage JSON-LD 를 같이 고칩니다 |
 | 시즌 문구 (송년회 pill, "접수 중") | `index.html` 히어로의 `.hero__pill`, `year-end.html` |
-| 문의 폼 | `index.html` 과 `contact.html` 에 같은 폼이 있습니다. 둘 다 고치세요. 전송 주소(`action=`)는 Google Apps Script 입니다. |
+| 문의 폼 | `index.html` 과 `contact.html` 에 같은 폼이 있습니다(`year-end.html` 에도 송년회용 폼). 셋 다 고치세요. 희망 일정은 1·2·3순위 날짜 세 칸이며, 전송 직전 JS가 `희망일정` 한 칸("1순위 2026-12-19 · 2순위 …")으로 합쳐 보내므로 시트 열은 그대로입니다. 전송 주소(`action=`)는 Google Apps Script 입니다. |
 | GA4 켜기 | `assets/config.js` 의 `GA_ID` 에 측정 ID 를 넣습니다. 이벤트: `generate_lead`(폼 제출), `brochure_download`, `tel_click`, `talk_click` |
 
 새 사례 페이지를 만들 때는 `cases/ksa.html` 을 복사해 내용만 바꾸고, `cases/index.html` 카드에 링크를 더하고, `sitemap.xml` 에 주소를 추가합니다.

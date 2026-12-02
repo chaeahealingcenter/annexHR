@@ -177,6 +177,12 @@ td.per{color:var(--teal);font-weight:600}
 .f input[type=text],.f input[type=tel],.f input[type=email],.f input[type=date],.f select,.f textarea{font-family:inherit;font-size:15px;color:var(--ink);
   background:#fff;border:1px solid var(--line-strong);border-radius:var(--radius-sm);padding:11px 13px;width:100%}
 .f textarea{min-height:96px;resize:vertical}
+/* 희망 일정 1·2·3순위 */
+.lbl-sub{font-weight:400;color:var(--muted);font-size:12.5px;margin-left:6px}
+.dates{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.dates label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:500;color:var(--muted)}
+.dates input{min-width:0}
+@media (max-width:560px){.dates{grid-template-columns:1fr}}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-strong);border-radius:999px;padding:8px 14px;font-size:14.5px;cursor:pointer}
 .chip:has(input:checked){background:var(--navy);color:#fff;border-color:var(--navy)}
@@ -458,7 +464,14 @@ td.per{color:var(--teal);font-weight:600}
       <div class="f"><label for="name">담당자명 <em>*</em></label><input id="name" name="담당자명" type="text" required autocomplete="name" placeholder="예) 홍길동"></div>
       <div class="f"><label for="tel">연락처 <em>*</em></label><input id="tel" name="연락처" type="tel" required autocomplete="tel" inputmode="numeric" placeholder="010-0000-0000"></div>
       <div class="f"><label for="email">이메일 <em>*</em></label><input id="email" name="이메일" type="email" required autocomplete="email" placeholder="견적서를 받으실 주소"></div>
-      <div class="f"><label for="date">희망 날짜</label><input id="date" name="희망일정" type="date"></div>
+      <div class="f f--full"><label for="date1">희망 날짜 <span class="lbl-sub">1·2·3순위로 적어 주시면 가능한 날짜부터 답드립니다</span></label>
+          <div class="dates">
+            <label><span>1순위</span><input id="date1" name="희망일정1순위" type="date"></label>
+            <label><span>2순위</span><input id="date2" name="희망일정2순위" type="date"></label>
+            <label><span>3순위</span><input id="date3" name="희망일정3순위" type="date"></label>
+          </div>
+          <input type="hidden" name="희망일정" id="date">
+        </div>
       <div class="f"><label for="size">예상 인원</label>
         <select id="size" name="예상인원"><option value="">선택</option><option>13명 이하</option><option>14~20명</option><option>21~50명</option><option>51~100명</option><option>100~150명</option><option>미정</option></select></div>
       <div class="f f--full"><label for="place">진행 장소</label>
@@ -542,6 +555,12 @@ td.per{color:var(--teal);font-weight:600}
     form.addEventListener("submit", function(e){
       e.preventDefault();
       syncCourse();
+      function joinDates(f){
+    var out = [], hid = f.querySelector('input[name="희망일정"][type="hidden"]');
+    ["1순위","2순위","3순위"].forEach(function(k){ var el = f.querySelector('[name="희망일정'+k+'"]'); if(el && el.value) out.push(k+" "+el.value); });
+    if(hid) hid.value = out.join(" · ");
+  }
+      joinDates(form);
       btn.disabled = true; btn.textContent = "보내는 중…"; msg.hidden = true;
       /* Apps Script 는 urlencoded 본문을 e.parameter 로 읽는다. 응답은 읽지 않으므로 no-cors. */
       var body = new URLSearchParams();

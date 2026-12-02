@@ -193,7 +193,13 @@
     if(els[0].type === "radio"){ var on = form.querySelector('[name="'+name+'"]:checked'); return on ? on.value : ""; }
     return (els[0].value || "").trim();
   }
+  function joinDates(f){
+    var out = [], hid = f.querySelector('input[name="희망일정"][type="hidden"]');
+    ["1순위","2순위","3순위"].forEach(function(k){ var el = f.querySelector('[name="희망일정'+k+'"]'); if(el && el.value) out.push(k+" "+el.value); });
+    if(hid) hid.value = out.join(" · ");
+  }
   function buildInquiry(){
+    joinDates(form);
     var rows = [["기관·기업명","기관·기업명"],["담당자명","담당자명"],["연락처","연락처"],["이메일","이메일"],
                 ["희망 일정","희망일정"],["진행 지역","진행지역"],["예상 인원","예상인원"],["희망 시간","희망시간"],
                 ["관심 포맷","관심포맷"],["관심 과정","관심과정"],["희망 패키지","희망패키지"],["예상 예산","예상예산"],["기타 요청","기타요청"]];
@@ -247,6 +253,7 @@
       if(submitBtn){ submitBtn.disabled = true; submitBtn.textContent = "보내는 중…"; }
       if(msgEl) msgEl.hidden = true;
       /* Apps Script 웹앱은 302 리다이렉트를 거치므로 커스텀 헤더 없이 urlencoded 로, no-cors 로 보낸다. */
+      joinDates(form);
       var body = new URLSearchParams();
       new FormData(form).forEach(function(v, k){ body.append(k, v); });
       fetch(form.action, { method:"POST", mode:"no-cors", body:body })
