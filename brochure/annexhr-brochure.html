@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>아넥스HR교육원 기업교육 소개서</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap');
+
+@page { size:210mm 297mm; margin:0; }
+* { box-sizing:border-box; }
+html,body { margin:0; padding:0; }
+body { font-family:'Nanum Gothic','Nanum','Malgun Gothic',sans-serif; color:#1E2F4D; font-size:9pt; line-height:1.6; word-break:keep-all; overflow-wrap:break-word; }
+
+.page { width:210mm; height:297mm; position:relative; overflow:hidden; background:#FFFFFF; page-break-after:always; }
+.page:last-child { page-break-after:auto; }
+
+/* palette: navy #16243D · navy2 #1E2F4D · slate #475569 · line #E2E8F0 · tint #F4F7FB */
+
+/* ===== HERO ===== */
+.hero { background:#16243D; color:#FFFFFF; padding:11mm 15mm 14mm 15mm; }
+.brandrow { width:100%; border-collapse:collapse; }
+.brandrow td { vertical-align:middle; padding:0; }
+.logo-mark { display:inline-block; width:6.6mm; height:6.6mm; background:#FFFFFF; color:#16243D; font-weight:800; font-size:8.6pt; text-align:center; line-height:6.6mm; vertical-align:middle; margin-right:2.8mm; }
+.brand-name { font-size:14.5pt; font-weight:800; letter-spacing:-0.2pt; vertical-align:middle; }
+.brand-sub { font-size:7.8pt; color:#9FB0C7; letter-spacing:0.02em; margin-left:3mm; vertical-align:middle; }
+.hero-right { text-align:right; font-size:7.2pt; color:#AFC0D6; letter-spacing:0.06em; line-height:1.65; }
+
+.eyebrow { font-size:7.2pt; letter-spacing:0.22em; color:#8FA3BE; font-weight:700; margin:7mm 0 2.6mm 0; }
+h1 { font-size:24pt; font-weight:800; letter-spacing:-0.9pt; line-height:1.26; margin:0 0 3mm 0; }
+.hero p.sub { margin:0; font-size:9.2pt; color:#C6D3E3; line-height:1.6; }
+.hero p.sub b { color:#FFFFFF; font-weight:700; }
+
+/* ===== METRICS ===== */
+.metrics { width:100%; border-collapse:separate; border-spacing:0; margin-top:-8.5mm; table-layout:fixed; }
+.metrics td { width:33.33%; background:#FFFFFF; border:1px solid #E2E8F0; padding:4.6mm 5.6mm 4.2mm 5.6mm; vertical-align:top; }
+.metrics td.mid { border-left:none; border-right:none; }
+.m-num { font-size:16.5pt; font-weight:800; color:#16243D; letter-spacing:-0.6pt; line-height:1.12; }
+.m-num .unit { font-size:9pt; font-weight:700; margin-left:0.8mm; letter-spacing:0; }
+.m-label { font-size:7.5pt; color:#475569; margin-top:1.2mm; line-height:1.5; }
+.m-kicker { font-size:6.6pt; letter-spacing:0.16em; color:#94A3B8; font-weight:700; margin-bottom:1.4mm; }
+
+/* ===== SECTION ===== */
+.body { padding:0 15mm; }
+.section { margin-top:7mm; }
+.sec-head { width:100%; border-collapse:collapse; margin-bottom:2.2mm; }
+.sec-head td { padding:0; vertical-align:bottom; }
+.sec-no { font-size:8pt; font-weight:800; color:#16243D; letter-spacing:0.1em; padding-right:3mm; width:9mm; }
+.sec-no b { display:inline-block; border-bottom:1.4pt solid #16243D; padding-bottom:0.5mm; }
+h2 { font-size:12.6pt; font-weight:800; color:#16243D; letter-spacing:-0.4pt; margin:0; line-height:1.3; }
+.sec-note { font-size:7.2pt; color:#94A3B8; text-align:right; }
+
+p.lead { font-size:8.6pt; color:#475569; line-height:1.66; margin:0; }
+p.lead b { color:#16243D; font-weight:700; }
+
+/* ===== CLIENTS ===== */
+.clients { width:100%; border-collapse:separate; border-spacing:0; }
+.clients td { width:50%; vertical-align:top; background:#F8FAFC; border:1px solid #E2E8F0; padding:3.6mm 4.8mm 3.2mm 4.8mm; }
+.clients td.left { border-right:none; }
+.c-title { font-size:8.4pt; font-weight:800; color:#16243D; }
+.c-en { font-size:6.4pt; letter-spacing:0.14em; color:#94A3B8; font-weight:700; }
+.chips { margin-top:2mm; font-size:0; }
+.chip { display:inline-block; font-size:7.8pt; color:#1E2F4D; background:#FFFFFF; border:1px solid #DBE3ED; padding:1mm 2.4mm; margin:0 1.1mm 1.1mm 0; line-height:1.4; }
+.chip.hl { background:#EAF0F8; border-color:#C9D6E6; font-weight:700; }
+.c-foot { font-size:6.9pt; color:#94A3B8; margin-top:1.4mm; }
+
+/* ===== INSTRUCTOR ===== */
+.inst { width:100%; border-collapse:separate; border-spacing:0; }
+.inst td.l { width:95mm; vertical-align:top; background:#16243D; color:#FFFFFF; padding:4.6mm 6mm; }
+.inst td.r { vertical-align:top; padding:0 0 0 5.6mm; }
+.p-name { font-size:12pt; font-weight:800; letter-spacing:-0.3pt; }
+.p-name .role { font-size:8.2pt; font-weight:400; color:#A9BBD2; margin-left:2mm; letter-spacing:0; }
+.p-tag { font-size:7.6pt; color:#C6D3E3; margin-top:1.2mm; }
+.p-tag b { color:#FFFFFF; }
+.aff { margin-top:3mm; }
+.aff div { font-size:7.5pt; color:#D6DFEA; line-height:1.68; }
+.aff div em { font-style:normal; display:inline-block; width:5.4mm; color:#8FA3BE; font-weight:700; }
+.aff div.now em { color:#FFFFFF; }
+
+.books { margin-top:3.2mm; border-top:1px solid rgba(255,255,255,0.16); padding-top:2.6mm; font-size:7pt; color:#A9BBD2; line-height:1.62; }
+.books em { font-style:normal; display:inline-block; width:5.4mm; color:#8FA3BE; font-weight:700; }
+.books.cont { margin-top:0; border-top:none; padding-top:0; padding-left:5.4mm; }
+.ops .item { padding:0 0 3.2mm 0; margin-bottom:3.2mm; border-bottom:1px solid #E2E8F0; }
+.ops .item.last { border-bottom:none; margin-bottom:0; padding-bottom:0; }
+.o-title { font-size:9pt; font-weight:800; color:#16243D; margin-bottom:0.7mm; letter-spacing:-0.2pt; }
+.o-title em { font-style:normal; font-size:6.4pt; color:#94A3B8; font-weight:700; letter-spacing:0.12em; margin-right:2mm; }
+.o-text { font-size:8pt; color:#475569; line-height:1.68; }
+
+.p-photo { float:right; width:23mm; height:30mm; object-fit:cover; object-position:top; margin:0 0 2mm 3.5mm; border:1px solid rgba(255,255,255,0.28); }
+.pg-url { display:block; font-size:6.3pt; color:#94A3B8; margin-top:0.5mm; letter-spacing:0; }
+table.prog tr.ai td { background:#EEF1F8; }
+table.prog.price td { padding:1.7mm 2.2mm; }
+table.prog.price td.n { text-align:right; font-weight:700; color:#16243D; white-space:nowrap; font-variant-numeric:tabular-nums; }
+table.prog.price td.per { text-align:right; color:#64748B; white-space:nowrap; }
+table.prog.price th.n { text-align:right; }
+.pk-badge { display:inline-block; font-size:6.2pt; font-weight:700; letter-spacing:0.08em; color:#16243D; background:#EAF0F8; border:1px solid #C9D6E6; padding:0.3mm 1.6mm; margin-left:1.4mm; vertical-align:middle; }
+
+/* ===== PAGE 2 ===== */
+table.prog td { padding:1.5mm 2.2mm !important; }
+table.prog.price td { padding:1.3mm 2.2mm !important; }
+.pg-url { margin-top:0.2mm; }
+.page .section.tight { margin-top:3.8mm !important; }
+.settle-line { margin-top:2.4mm; font-size:7pt; color:#475569; line-height:1.6; background:#F4F7FB; border:1px solid #E2E8F0; padding:2mm 3.2mm; }
+.settle-line b { color:#16243D; }
+.settle-line em { font-style:normal; color:#94A3B8; font-weight:700; font-size:6.2pt; letter-spacing:0.12em; margin:0 1.2mm 0 2.4mm; }
+.settle-line em:first-child { margin-left:0; }
+.topbar { background:#16243D; color:#FFFFFF; padding:4.2mm 15mm; }
+.topbar table { width:100%; border-collapse:collapse; }
+.topbar td { padding:0; vertical-align:middle; }
+.topbar .t-l { font-size:9.2pt; font-weight:800; letter-spacing:-0.1pt; }
+.topbar .t-l .sub { font-weight:400; color:#AFC0D6; font-size:7.4pt; margin-left:2.6mm; letter-spacing:0.04em; }
+.topbar .t-r { text-align:right; font-size:7pt; color:#8FA3BE; letter-spacing:0.16em; font-weight:700; }
+
+table.prog { width:100%; border-collapse:collapse; font-size:7.8pt; }
+table.prog th { background:#16243D; color:#FFFFFF; font-weight:700; font-size:6.8pt; letter-spacing:0.08em; padding:2.3mm 2.2mm; text-align:left; vertical-align:middle; }
+table.prog td { padding:2.0mm 2.2mm; border-bottom:1px solid #E2E8F0; vertical-align:middle; color:#334155; line-height:1.42; }
+table.prog tr:nth-child(even) td { background:#F8FAFC; }
+table.prog tr:last-child td { border-bottom:1px solid #CBD5E1; }
+.pg-code { font-size:6.2pt; letter-spacing:0.14em; color:#94A3B8; font-weight:700; display:block; margin-bottom:0.3mm; }
+.pg-name { font-size:8.4pt; font-weight:800; color:#16243D; line-height:1.3; }
+.pg-purpose { font-size:7.5pt; color:#475569; }
+.pg-price { font-size:9.4pt; font-weight:800; color:#16243D; letter-spacing:-0.2pt; white-space:nowrap; }
+.pg-price .basis { display:block; font-size:6.4pt; font-weight:400; color:#94A3B8; letter-spacing:0; margin-top:0.3mm; }
+
+/* packages */
+.packs { width:100%; border-collapse:separate; border-spacing:2.8mm 0; margin:0 -2.8mm; table-layout:fixed; }
+.packs td { width:33.33%; vertical-align:top; border:1px solid #E2E8F0; padding:3.7mm 4.2mm 3.5mm 4.2mm; background:#FFFFFF; }
+.packs td.mid { background:#F4F7FB; border-color:#C9D6E6; }
+.pk-top { font-size:6.4pt; letter-spacing:0.16em; color:#94A3B8; font-weight:700; }
+.pk-name { font-size:10.6pt; font-weight:800; color:#16243D; margin-top:0.7mm; letter-spacing:-0.3pt; }
+.pk-price { font-size:13pt; font-weight:800; color:#16243D; margin-top:1.2mm; letter-spacing:-0.5pt; }
+.pk-price .basis { font-size:6.6pt; font-weight:400; color:#64748B; margin-left:1mm; letter-spacing:0; }
+.pk-list { margin-top:2.2mm; font-size:7.4pt; color:#475569; line-height:1.52; }
+.pk-list div { }
+.pk-b { color:#94A3B8; }
+.pk-foot { font-size:6.6pt; color:#94A3B8; margin-top:1.8mm; border-top:1px dashed #DBE3ED; padding-top:1.4mm; }
+
+/* steps */
+.steps { width:100%; border-collapse:separate; border-spacing:1.5mm 0; margin:0 -1.5mm; table-layout:fixed; }
+.steps td { width:16.66%; vertical-align:top; background:#F8FAFC; border-top:2pt solid #16243D; padding:2.4mm 2.4mm; }
+.st-num { font-size:6.8pt; font-weight:800; color:#94A3B8; letter-spacing:0.1em; }
+.st-name { font-size:8.4pt; font-weight:800; color:#16243D; margin-top:0.5mm; letter-spacing:-0.2pt; }
+.st-text { font-size:6.9pt; color:#475569; line-height:1.5; margin-top:0.7mm; }
+
+.settle { width:100%; border-collapse:separate; border-spacing:0; margin-top:3mm; }
+.settle td { width:33.33%; vertical-align:top; padding:2.8mm 3.6mm; background:#F4F7FB; border:1px solid #E2E8F0; }
+.settle td.mid { border-left:none; border-right:none; }
+.s-title { font-size:7.5pt; font-weight:800; color:#16243D; margin-bottom:0.7mm; }
+.s-title em { font-style:normal; color:#94A3B8; font-weight:700; font-size:6.2pt; letter-spacing:0.12em; margin-right:1.6mm; }
+.s-text { font-size:7pt; color:#475569; line-height:1.55; }
+
+/* contact */
+.contact { position:absolute; left:0; right:0; bottom:0; background:#16243D; color:#FFFFFF; padding:6mm 15mm 0 15mm; }
+.ct-head { width:100%; border-collapse:collapse; }
+.ct-head td { padding:0; vertical-align:bottom; }
+.ct-title { font-size:12pt; font-weight:800; letter-spacing:-0.4pt; }
+.ct-sub { font-size:7.6pt; color:#AFC0D6; text-align:right; }
+.ct-grid { width:100%; border-collapse:collapse; margin-top:3.4mm; }
+.ct-legal { border-top:1px solid #2C3F5E; margin-top:5mm; padding:2.8mm 0 6mm 0; font-size:6.2pt; color:#9FB0C7; line-height:1.6; }
+.ct-legal table { width:100%; border-collapse:collapse; }
+.ct-legal td { padding:0; vertical-align:bottom; }
+.ct-legal .r { text-align:right; color:#C6D3E3; letter-spacing:0.1em; font-weight:700; }
+.ct-grid td { width:25%; vertical-align:top; padding:0 4mm 0 0; }
+.ct-l { font-size:6.2pt; letter-spacing:0.16em; color:#8FA3BE; font-weight:700; }
+.ct-v { font-size:8.2pt; font-weight:700; color:#FFFFFF; margin-top:0.8mm; letter-spacing:-0.1pt; }
+.ct-v.small { font-size:7.4pt; font-weight:400; color:#E2E8F0; }
+
+.foot { position:absolute; left:15mm; right:15mm; bottom:7mm; font-size:6.4pt; color:#94A3B8; }
+.foot table, .pfoot table { width:100%; border-collapse:collapse; }
+.foot td, .pfoot td { padding:0; vertical-align:bottom; }
+.foot .r { text-align:right; font-weight:700; color:#64748B; letter-spacing:0.1em; }
+.pfoot { position:absolute; left:15mm; right:15mm; bottom:6.5mm; font-size:6.2pt; color:#94A3B8; line-height:1.55; }
+.pfoot .r { text-align:right; letter-spacing:0.1em; font-weight:700; }
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1 ================= -->
+<div class="page">
+  <div class="hero">
+    <table class="brandrow">
+      <tr>
+        <td>
+          <span class="logo-mark">A</span><span class="brand-name">아넥스HR교육원</span><span class="brand-sub">기업 팀빌딩·조직교육 전문</span>
+        </td>
+        <td class="hero-right">ANNEX HR EDUCATION<br>전국 출강 · 기업 · 공공기관</td>
+      </tr>
+    </table>
+    <div class="eyebrow">B2B TRAINING PROPOSAL · 2026</div>
+    <h1>진단으로 서로를 읽고,<br>만들며 대화하는 조직교육</h1>
+    <p class="sub"><b>성격유형진단 · 명상힐링 · 아트테라피 · 컬러 보드게임 · AI 업무역량</b> — 세팅부터 결과 정리까지 원스톱 운영</p>
+  </div>
+
+  <div class="body">
+    <table class="metrics">
+      <tr>
+        <td>
+          <div class="m-kicker">2025 ANNUAL</div>
+          <div class="m-num">연 200회<span class="unit">출강</span></div>
+          <div class="m-label">2025년 기업·공공기관 강의 진행</div>
+        </td>
+        <td class="mid">
+          <div class="m-kicker">GROUP SIZE</div>
+          <div class="m-num">12~150<span class="unit">명</span></div>
+          <div class="m-label">소규모 분반 ~ 대형 연회홀 동시 진행</div>
+        </td>
+        <td>
+          <div class="m-kicker">QUOTE LEAD TIME</div>
+          <div class="m-num">2일 이내</div>
+          <div class="m-label">영업일 기준 견적·강의계획서 무료 회신</div>
+        </td>
+      </tr>
+    </table>
+
+    <div class="section">
+      <table class="sec-head">
+        <tr><td class="sec-no"><b>01</b></td><td><h2>기관 소개</h2></td><td class="sec-note">annexhr.co.kr</td></tr>
+      </table>
+      <p class="lead">아넥스HR교육원은 <b>원주채아힐링센터가 운영하는 기업교육 브랜드</b>입니다. 정해진 커리큘럼을 그대로 내보내는 대신 담당자와 상담해 조직 상황부터 확인하고, 인원·시간·분위기에 맞춰 활동을 다시 짭니다. 진단과 제작을 한 사람이 설계하므로 진단 결과가 그날 손에 남는 결과물로 이어지고, 교육 후에는 만족도 결과와 현장 사진을 정리해 사내 보고에 그대로 쓸 수 있는 형태로 보내드립니다. 홈페이지(annexhr.co.kr)의 <b>3분 프로그램 찾기</b>에서 질문 5개에 답하면 맞는 구성과 예상 금액을 바로 확인하실 수 있습니다.</p>
+    </div>
+
+    <div class="section">
+      <table class="sec-head">
+        <tr><td class="sec-no"><b>02</b></td><td><h2>주요 출강 실적</h2></td><td class="sec-note">대표 출강처 발췌</td></tr>
+      </table>
+      <table class="clients">
+        <tr>
+          <td class="left">
+            <div class="c-title">기업 <span class="c-en">CORPORATE</span></div>
+            <div class="chips">
+              <span class="chip hl">삼성SDI</span><span class="chip hl">넥슨코리아</span><span class="chip">제주항공</span><span class="chip">무신사</span><span class="chip">네이버파이낸셜</span><span class="chip">한국투자증권</span><span class="chip">파마리서치</span><span class="chip">SCK 법인그룹</span><span class="chip">BKL세무회계법인</span><span class="chip">(주)SL</span>
+            </div>
+            <div class="c-foot">제조·게임·항공·금융·유통·바이오 등 업종별 진행</div>
+          </td>
+          <td>
+            <div class="c-title">공공·교육·의료·복지 <span class="c-en">PUBLIC</span></div>
+            <div class="chips">
+              <span class="chip hl">건강보험심사평가원</span><span class="chip hl">한국수력원자력 방사선보건원</span><span class="chip hl">한국장애인고용공단</span><span class="chip">한국표준협회</span><span class="chip">경기도인재개발원</span><span class="chip">서울시교육청 교육연수원</span><span class="chip">강원특별자치도 원주의료원</span><span class="chip">서울 중장년내일센터</span><span class="chip">한국광해광업공단</span><span class="chip">전주기상청</span>
+            </div>
+            <div class="c-foot">연수원·교육청·공단·의료기관·복지 현장 진행</div>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="section">
+      <table class="sec-head">
+        <tr><td class="sec-no"><b>03</b></td><td><h2>대표강사 &amp; 운영 체계</h2></td><td class="sec-note">상담부터 커리큘럼까지 직접 설계</td></tr>
+      </table>
+      <table class="inst">
+        <tr>
+          <td class="l">
+            <img class="p-photo" src="../assets/instructor-jung-minkyung.jpg" alt="대표강사 정민경">
+            <div class="p-name">정민경 <span class="role">대표강사</span></div>
+            <div class="p-tag">기업·공공기관 출강 <b>18년차</b> · 자격 <b>21종</b> 보유</div>
+            <div class="aff">
+              <div class="now"><em>현</em>원주채아힐링센터 · 채아힐링에듀 대표</div>
+              <div class="now"><em>현</em>컬러웰니스협회 협회장</div>
+              <div class="now"><em>현</em>한국AI평생교육협회 부회장</div>
+              <div class="now"><em>현</em>KBS 스포츠예술과학원 심리과정 정교수</div>
+              <div><em>전</em>나사렛대 평생교육원 컬러테라피 지도교수</div>
+              <div><em>전</em>서울예술대학교 문화예술평생교육센터 교육강사</div>
+            </div>
+            <div class="books" style="clear:both;"><em>저서</em>『컬러인마인드 1』 · 『AI 시대, 1인 기업으로 살아남기』 · 『일 프로가 되는 AI』 (이상 공저)</div>
+            <div class="books cont">『아로마 MBTI 향수 클래스 가이드북』 (전자책)</div>
+          </td>
+          <td class="r">
+            <div class="ops">
+              <div class="item">
+                <div class="o-title"><em>01</em>대규모·동시 진행 체계</div>
+                <div class="o-text">21명부터 10명당 보조강사 1인이 동행합니다. AI 과정은 개별 실습 지도를 위해 10명부터 반드시 함께 들어갑니다.</div>
+              </div>
+              <div class="item">
+                <div class="o-title"><em>02</em>소속 강사진 · 분반 동시 운영</div>
+                <div class="o-text">협회 자격 과정을 수료한 소속 강사진이 같은 커리큘럼을 같은 기준으로 진행합니다. 소속 강사 이영은(컬러웰니스협회 교육이사 · 수원 거점)이 대표강사 일정이 겹치는 날짜와 대규모 분반에 함께하며, 공간이 되면 최대 150명까지 한 일정에 진행합니다.</div>
+              </div>
+              <div class="item last">
+                <div class="o-title"><em>03</em>결과 정리 리포트</div>
+                <div class="o-text">교육 종료 후 만족도 결과와 현장 사진을 정리해 보내드립니다. 사내 보고서와 다음 해 교육 계획에 바로 참고하실 수 있습니다.</div>
+              </div>
+            </div>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="foot">
+    <table><tr>
+      <td>아넥스HR교육원 · 원주채아힐링센터 운영 ｜ 대표 정민경 ｜ 사업자등록번호 221-40-63253</td>
+      <td class="r">PAGE 1 / 2</td>
+    </tr></table>
+  </div>
+</div>
+
+<!-- ================= PAGE 2 ================= -->
+<div class="page">
+  <div class="topbar">
+    <table><tr>
+      <td class="t-l">아넥스HR교육원<span class="sub">기업교육 프로그램 · 예산 · 진행 안내</span></td>
+      <td class="t-r">PROGRAM &amp; PRICING</td>
+    </tr></table>
+  </div>
+
+  <div class="body">
+    <div class="section" style="margin-top:4.8mm;">
+      <table class="sec-head">
+        <tr><td class="sec-no"><b>04</b></td><td><h2>목적별 프로그램 5종 + AI 업무역량</h2></td><td class="sec-note">최소 인원 기준 1회 시작가 · 상세 커리큘럼·금액표는 각 주소</td></tr>
+      </table>
+      <table class="prog">
+        <tr>
+          <th style="width:31mm;">프로그램</th>
+          <th style="width:22mm;">목적</th>
+          <th style="width:27mm;">시간 · 인원</th>
+          <th>주요 활동</th>
+          <th style="width:27mm;">1회 시작가</th>
+        </tr>
+        <tr>
+          <td><span class="pg-code">PSN</span><span class="pg-name">성격유형진단</span><span class="pg-url">annexhr.co.kr/programs/personality</span></td>
+          <td class="pg-purpose">소통·관계개선</td>
+          <td>90~120분<br>12~50명<span style="color:#94A3B8; font-size:6.6pt;"> · 사전검사</span></td>
+          <td>MBTI Form M/Q · 컬러 성격진단 · 에니어그램</td>
+          <td><span class="pg-price">66만원~<span class="basis">12명 기준</span></span></td>
+        </tr>
+        <tr>
+          <td><span class="pg-code">HLG</span><span class="pg-name">명상·힐링</span><span class="pg-url">annexhr.co.kr/programs/healing</span></td>
+          <td class="pg-purpose">스트레스·회복</td>
+          <td>90~120분<br>12~40명</td>
+          <td>컬러 심리진단 · 아로마 호흡 · 디퓨저 · 오일파스텔</td>
+          <td><span class="pg-price">57만원~<span class="basis">12명 기준</span></span></td>
+        </tr>
+        <tr>
+          <td><span class="pg-code">ART</span><span class="pg-name">아트테라피</span><span class="pg-url">annexhr.co.kr/programs/art</span></td>
+          <td class="pg-purpose">체험형·만들기</td>
+          <td>90~120분<br>12~150명</td>
+          <td>컬러 센트 향수 · 아로마 디퓨저 · 하바리움펜 · 키링</td>
+          <td><span class="pg-price">57만원~<span class="basis">12명 기준</span></span></td>
+        </tr>
+        <tr>
+          <td><span class="pg-code">GME</span><span class="pg-name">컬러 보드게임</span><span class="pg-url">annexhr.co.kr/programs/boardgame</span></td>
+          <td class="pg-purpose">팀빌딩·레크리에이션</td>
+          <td>180분<br>12~100명</td>
+          <td>컬러 성향 진단 + 레인보우 프리즘 보드게임</td>
+          <td><span class="pg-price">61만원~<span class="basis">12명 기준</span></span></td>
+        </tr>
+        <tr class="ai">
+          <td><span class="pg-code">AIW</span><span class="pg-name">AI·업무역량</span><span class="pg-url">annexhr.co.kr/ai</span></td>
+          <td class="pg-purpose">직무·역량강화<br><span style="font-size:6.4pt;color:#64748B;">노트북 실습 · 별도 과정</span></td>
+          <td>120~180분<br>10~30명</td>
+          <td>생성형 AI 실무 · Canva · 업무 자동화 · 마케팅</td>
+          <td><span class="pg-price">65만원~<span class="basis">90분·10명 기준</span></span></td>
+        </tr>
+        <tr>
+          <td><span class="pg-code">FDY</span><span class="pg-name">종일형 조합</span><span class="pg-url">annexhr.co.kr/programs/fullday</span></td>
+          <td class="pg-purpose">연수·송년회·워크숍</td>
+          <td>4~6시간<br>10~150명</td>
+          <td>진단·아트·보드게임을 하루 흐름으로 조합</td>
+          <td><span class="pg-price">120만원~<span class="basis">6시간·10명 기준</span></span></td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="section tight">
+      <table class="sec-head">
+        <tr><td class="sec-no"><b>05</b></td><td><h2>인원별 금액표 · 패키지 3단계</h2></td><td class="sec-note">출장비(수도권 5~8만원) · 보조강사(21명부터 10명당 1인) 포함 금액</td></tr>
+      </table>
+      <table class="prog price">
+        <tr>
+          <th style="width:30mm;">구성</th>
+          <th>내용 · 진단·소통 세션 90분 공통</th>
+          <th class="n" style="width:12mm;">1인당</th>
+          <th class="n" style="width:17mm;">12명</th>
+          <th class="n" style="width:17mm;">30명</th>
+          <th class="n" style="width:17mm;">50명</th>
+          <th class="n" style="width:17mm;">100명</th>
+        </tr>
+        <tr><td><span class="pg-name">라이트</span></td><td>90분 특강 · 제작물 없이 진단과 소통 규칙 도출</td><td class="per">0.5만</td><td class="n">51~54만</td><td class="n">75~78만</td><td class="n">115~118만</td><td class="n">215~218만</td></tr>
+        <tr><td><span class="pg-name">스탠더드</span> <span class="pk-badge">인기</span></td><td>120분 · 제작 30분 · 디퓨저 · 하바리움펜 · 키링</td><td class="per">1.0만</td><td class="n">57~60만</td><td class="n">90~93만</td><td class="n">140~143만</td><td class="n">265~268만</td></tr>
+        <tr><td><span class="pg-name">스탠더드 · 향수</span></td><td>120분 · 컬러 센트 향수 10ml (포토 엽서 패키지)</td><td class="per">1.5만</td><td class="n">63~66만</td><td class="n">105~108만</td><td class="n">165~168만</td><td class="n">315~318만</td></tr>
+        <tr><td><span class="pg-name">프리미엄</span></td><td>120분~ · 컬러 센트 향수 30ml · 창립기념·전사 행사</td><td class="per">2.5만</td><td class="n">75~78만</td><td class="n">135~138만</td><td class="n">215~218만</td><td class="n">415~418만</td></tr>
+        <tr><td><span class="pg-name">컬러 보드게임</span></td><td>180분 · 진단 + 레인보우 프리즘 보드게임</td><td class="per">—</td><td class="n">61~64만</td><td class="n">85~88만</td><td class="n">125~128만</td><td class="n">225~228만</td></tr>
+        <tr><td><span class="pg-name">종일형 6시간</span></td><td>진단·아트·보드게임 조합 · 제작 1종 · 10명 120~123만</td><td class="per">1.0만</td><td class="n">—</td><td class="n">150~153만</td><td class="n">200~203만</td><td class="n">330~333만</td></tr>
+      </table>
+      <div style="font-size:7pt; color:#64748B; margin-top:2.2mm; line-height:1.58;">
+        ※ <b style="color:#16243D;">2026년 12월 기준</b> · 견적서가 이 표와 다르지 않습니다. MBTI 정식검사 1인 +1.5만원 · AI 과정 90분 10명 65~68만원, 30명 90~93만원(한 반 기준) · 원거리 출장비 10만원~ · 100명 초과와 다교실 동시 진행은 견적서로 안내. <b style="color:#16243D;">예산이 정해져 있다면 시간·재료 구성을 조정해 맞춥니다.</b>
+      </div>
+    </div>
+
+    <div class="section tight">
+      <table class="sec-head">
+        <tr><td class="sec-no"><b>06</b></td><td><h2>진행 절차 &amp; 정산</h2></td><td class="sec-note">문의부터 결과 정리까지 6단계</td></tr>
+      </table>
+      <table class="steps">
+        <tr>
+          <td><div class="st-num">01</div><div class="st-name">문의</div><div class="st-text">기관명과<br>조직 상황 접수</div></td>
+          <td><div class="st-num">02</div><div class="st-name">상담</div><div class="st-text">목적·인원·일정<br>확인</div></td>
+          <td><div class="st-num">03</div><div class="st-name">제안·견적</div><div class="st-text">강의계획서·견적서<br>무료 회신</div></td>
+          <td><div class="st-num">04</div><div class="st-name">확정</div><div class="st-text">일정·장소·<br>재료 수량 확정</div></td>
+          <td><div class="st-num">05</div><div class="st-name">현장 진행</div><div class="st-text">강사·운영 인력<br>동반 진행</div></td>
+          <td><div class="st-num">06</div><div class="st-name">결과 정리</div><div class="st-text">만족도·현장 사진<br>리포트 제공</div></td>
+        </tr>
+      </table>
+      <div class="settle-line"><em>TAX</em><b>세금계산서</b> 교육 후 발행 · 계좌이체 정산<em>CARD</em><b>법인카드</b> 사전 온라인·현장 결제 모두 가능<em>PRE-SETTLE</em><b>사전 정산</b> 기관 회계 일정에 맞춰 서류 처리</div>
+    </div>
+  </div>
+
+  <div class="contact">
+    <table class="ct-head">
+      <tr>
+        <td class="ct-title">담당자 상담 · 견적 문의</td>
+        <td class="ct-sub">프로그램명을 몰라도 됩니다. 홈페이지의 3분 프로그램 찾기에 답하면 맞는 구성과 예상 금액이 바로 나옵니다.</td>
+      </tr>
+    </table>
+    <table class="ct-grid">
+      <tr>
+        <td><div class="ct-l">WEB · 3분 프로그램 찾기</div><div class="ct-v">annexhr.co.kr</div></td>
+        <td><div class="ct-l">TEL</div><div class="ct-v">0507-1431-7305</div></td>
+        <td><div class="ct-l">E-MAIL</div><div class="ct-v">annexhredu@gmail.com</div></td>
+        <td><div class="ct-l">NAVER TALK</div><div class="ct-v small">talk.naver.com/profile/w4m5ao</div></td>
+      </tr>
+    </table>
+    <div class="ct-legal">
+      <table><tr>
+        <td>아넥스HR교육원 ｜ 상호 원주채아힐링센터 · 대표 정민경 · 사업자등록번호 221-40-63253 · 통신판매업신고 2022-강원원주-0691 ｜ 금액 기준 2026년 12월<br>강원특별자치도 원주시 입춘로 45 (반곡동, 엔터비즈타워) B동 11층 1101호 ｜ 0507-1431-7305 ｜ annexhredu@gmail.com</td>
+        <td class="r">PAGE 2 / 2</td>
+      </tr></table>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

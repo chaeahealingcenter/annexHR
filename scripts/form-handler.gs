@@ -44,7 +44,8 @@ function doPost(e) {
       data['희망패키지'] || '',
       data['예상예산']   || '',
       data['기타요청']   || '',
-      data['개인정보동의'] || ''
+      data['개인정보동의'] || '',
+      data['유입페이지'] || ''
     ];
     sheet.appendRow(row);
 
