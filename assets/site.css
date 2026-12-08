@@ -28,7 +28,7 @@
   --mood-title:#242C44;
   --mood-accent:#3A4C7A;
 
-  --radius:12px;
+  --radius:0;
   --radius-sm:8px;
   --wrap:1120px;
   --font:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
@@ -680,7 +680,7 @@ body.mood-fullday{--mood-bg:#E4EAE8;--mood-title:#20302C;--mood-accent:#2F5A50}
 .kvlist dd{margin:0;font-weight:500;line-height:1.65}
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .gallery figure{margin:0;display:flex;flex-direction:column;gap:6px}
-.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:var(--offwhite)}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--offwhite)}
 .gallery figcaption{font-size:13.5px;color:var(--muted)}
 .gallery figure.big{grid-column:1 / -1}
 .gallery figure.big img{aspect-ratio:16/9}
