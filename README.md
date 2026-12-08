@@ -76,7 +76,7 @@ GitHub Pages 는 `.html` 없는 주소도 그대로 열어 줍니다 (2026-12-02
 
 ## 1-1. 가이드(칼럼) 글 추가
 
-원고는 `../annexhr-blog/guide/NN_제목.md` 양식(머리에 제안 URL·받는 검색어·title·description, `---` 아래 본문, `## 자주 묻는 질문` 아래 `**Q. …**` 3개, `**함께 보기**` 링크 목록, `**문의**` 한 줄). 생성기(scratchpad의 guide.js: md → `guide/<slug>.html` + 목록 `guide/index.html`, BreadcrumbList·FAQPage·Article JSON-LD 자동)를 돌린 뒤 sitemap.xml 에 주소를 추가한다. 생성기가 없으면 `guide/team-building-types.html` 을 복사해 본문(`<article class="guide">`)·FAQ·JSON-LD 를 손으로 바꾼다. 규칙: 제목 앞머리는 구글 자동완성에 뜨는 검색어, 금액 숫자 없음, 사례 링크 2~3개, 줄표 없음, 끝에 /contact.
+원고는 `../annexhr-blog/guide/NN_제목.md` 양식(머리에 제안 URL·받는 검색어·title·description, `---` 아래 본문, `## 자주 묻는 질문` 아래 `**Q. …**` 3개, `**함께 보기**` 링크 목록, `**문의**` 한 줄). 생성기(scratchpad의 guide.js: md → `guide/<slug>.html` + 목록 `guide/index.html`, BreadcrumbList·FAQPage·Article JSON-LD 자동)를 돌린 뒤 sitemap.xml 에 주소를 추가한다. 생성기가 없으면 `guide/team-building-types.html` 을 복사해 본문(`<article class="guide">`)·FAQ·JSON-LD 를 손으로 바꾼다. 가이드 페이지는 공통 CSS/JS 링크에 버전 쿼리(`?v=…`, 생성기의 ASSET_V)를 붙인다: 깃허브 페이지 캐시(10분) 때문에 새 CSS 규칙이 늦게 내려오면 `mark` 기본 노란색이 보이므로, site.css/site.js를 고친 날에는 ASSET_V를 올려 재생성한다. 규칙: 제목 앞머리는 구글 자동완성에 뜨는 검색어, 금액 숫자 없음, 사례 링크 2~3개, 줄표 없음, 끝에 /contact.
 
 ## 2. 다른 페이지에서 문의 폼으로 넘기기
 
