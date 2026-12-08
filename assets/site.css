@@ -777,3 +777,8 @@ body.mood-fullday{--mood-bg:#E4EAE8;--mood-title:#20302C;--mood-accent:#2F5A50}
 mark.hl{--hl1:#EEF7DC;--hl2:#D8F2EC;color:#15181E;font-weight:600;background-color:transparent;background-image:linear-gradient(100deg,rgba(238,247,220,0) .6%,var(--hl1) 2.6%,var(--hl1) 38%,var(--hl2) 96.4%,rgba(216,242,236,0) 98.6%);background-repeat:no-repeat;background-size:0% 74%;background-position:0 88%;padding:.04em .2em;margin:0 -.2em;border-radius:.18em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .95s cubic-bezier(.22,1,.36,1)}
 mark.hl.on{background-size:100% 74%}
 @media (prefers-reduced-motion:reduce){mark.hl{background-size:100% 74%}}
+/* 본문 양쪽 정렬 · 마지막 줄 고아 방지(text-wrap:pretty) · 자간 보정은 site.js */
+.hero p,.lead,.sub,.why p,.faq p,.who__c,.step p,.guide p,.guide li,.guide blockquote p{text-align:justify;text-wrap:pretty}
+.hero p,.lead,.sub,.why p,.faq p,.who__c,.step p,.guide p,.guide li,.guide blockquote p{word-break:keep-all;overflow-wrap:anywhere}
+/* 좁은 화면: 어절 단위로만 끊으면 양쪽 정렬 틈이 커져서 글자 단위로 끊는다 */
+@media (max-width:640px){.hero p,.lead,.sub,.why p,.faq p,.who__c,.step p,.guide p,.guide li,.guide blockquote p{word-break:normal;overflow-wrap:normal}}

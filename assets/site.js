@@ -70,6 +70,34 @@
     ms.forEach(function(m){ mo.observe(m); });
   })();
 
+  /* ── 본문 자간 보정: 마지막 줄에 몇 글자만 남으면 자간을 조금 줄여 윗줄로 끌어올림 ── */
+  (function(){
+    var SEL = ".hero p,.lead,.sub,.why p,.faq p,.who__c,.step p,.guide p,.guide li,.guide blockquote p";
+    var els = document.querySelectorAll(SEL); if(!els.length) return;
+    function info(el){
+      var r = document.createRange(); r.selectNodeContents(el);
+      var rs = r.getClientRects(), rows = [];
+      for(var i=0;i<rs.length;i++){ var q = rs[i]; if(q.width < 1) continue;
+        var row = null; for(var j=0;j<rows.length;j++){ if(Math.abs(rows[j].b - q.bottom) < 3){ row = rows[j]; break; } }
+        if(row){ row.l = Math.min(row.l, q.left); row.r = Math.max(row.r, q.right); } else rows.push({b:q.bottom, l:q.left, r:q.right}); }
+      rows.sort(function(a,b){ return a.b - b.b; });
+      return { n: rows.length, last: rows.length ? rows[rows.length-1].r - rows[rows.length-1].l : 0 };
+    }
+    function fix(el){
+      el.style.letterSpacing = "";
+      var s = info(el); if(s.n < 2) return;
+      var w = el.clientWidth; if(!w || s.last > w * 0.3) return;
+      var steps = [-0.01, -0.02, -0.03];
+      for(var i=0;i<steps.length;i++){ el.style.letterSpacing = steps[i] + "em"; if(info(el).n < s.n) return; }
+      el.style.letterSpacing = "";
+    }
+    function run(){ els.forEach(fix); }
+    var t; function later(){ clearTimeout(t); t = setTimeout(run, 120); }
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(run); else run();
+    window.addEventListener("resize", later);
+    document.querySelectorAll("details").forEach(function(d){ d.addEventListener("toggle", later); });
+  })();
+
   /* ── 섹션 스크롤 진입 · 태그라인 어절 리빌 ── */
   (function(){
     if(!("IntersectionObserver" in window)) return;
