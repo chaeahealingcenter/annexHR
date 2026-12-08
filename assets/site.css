@@ -138,6 +138,9 @@ img{max-width:100%;display:block}
 .hero__pill:hover{background:rgba(255,255,255,.14);border-color:#8FA2C2}
 .hero__pill:hover i{transform:translateX(3px)}
 .hero__note{font-size:14px;color:var(--on-navy-dim)}
+.hero__avail{display:inline-block;font-size:15px;line-height:1.7;color:#fff;padding:9px 14px;border:1px solid rgba(255,255,255,.4);text-align:left;align-self:flex-start}
+.hero__avail b{font-weight:600;color:#fff}
+.hero__avail a{color:#fff;text-decoration:underline;text-underline-offset:3px;margin-left:6px}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
 
 /* ── 실적 스탯 바 ── */

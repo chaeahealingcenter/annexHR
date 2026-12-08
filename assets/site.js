@@ -143,7 +143,7 @@
   });
   document.querySelectorAll("[data-season-ye]").forEach(function(el){
     el.textContent = M >= 9 ? Y + " 송년회 · " + (Y + 1) + " 신년회 일정 접수 중"
-                   : M <= 2 ? Y + " 신년회 · 시무식 일정 접수 중"
+                   : M <= 3 ? Y + " 신년회 · 시무식 · 상반기 워크숍 접수 중"
                    : Y + " 송년회 일정 미리 접수 중";
   });
 

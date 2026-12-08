@@ -602,26 +602,6 @@ if(!window.wcs_add) var wcs_add = {};
 wcs_add["wa"] = "2c49e708ffb0ba";
 if(window.wcs){ wcs_do(); }
 </script>
-<script>
-(function(){
-  /* 12월 출강 가능일(소속 강사 포함 전부). 각 날짜는 행사 7일 전까지만 노출. ?today=YYYY-MM-DD 로 미리보기 가능 */
-  var AVAIL = ["2026-12-18","2026-12-21","2026-12-22"], LEAD = 7;
-  var q = /[?&]today=(\d{4}-\d{2}-\d{2})/.exec(location.search);
-  var d = q ? new Date(q[1]+"T09:00:00") : new Date(), Y = d.getFullYear(), M = d.getMonth()+1;
-  var today = new Date(Y, d.getMonth(), d.getDate());
-  var open = AVAIL.filter(function(s){ var p=s.split("-"), t=new Date(+p[0],+p[1]-1,+p[2]); return (t-today)/864e5 >= LEAD; });
-  var dec = M===12 && Y===2026, closed = dec && !open.length;
-  var days = open.map(function(s){ return +s.split("-")[2]+"일"; }).join("·");
-  var el = document.querySelector("[data-season-ye]");
-  if (el) el.textContent = closed ? (Y+1)+" 신년회 · 시무식 일정 접수 중" : M>=9 ? Y+" 송년회 · "+(Y+1)+" 신년회 일정 접수 중" : M<=3 ? Y+" 신년회 · 시무식 · 상반기 워크숍 접수 중" : Y+" 송년회 일정 미리 접수 중";
-  var av = document.querySelector("[data-ye-avail]");
-  if (av && dec) { av.hidden = false; av.innerHTML = closed ? "<b>12월 출강은 마감되었습니다.</b> "+(Y+1)+"년 1~3월 신년회·시무식 일정을 접수 중입니다." : "<b>12월 출강은 "+days+"만 가능합니다.</b> 그 외 날짜는 "+(Y+1)+"년 1~3월 신년회·시무식으로 안내드립니다."; }
-  var xm = document.querySelector("[data-ye-xmas]"); if (xm && closed) xm.textContent = "12월 마감";
-  var dh = document.querySelector("[data-ye-datehint]");
-  if (dh && dec) dh.textContent = closed ? (Y+1)+"년 1월 이후 날짜로 1·2·3순위를 적어 주세요. 12월은 마감되었습니다" : "12월은 "+days+"만 가능합니다. 날짜와 시작 시각을 1·2·3순위로 적어 주세요";
-  var min = new Date(today.getTime()+LEAD*864e5), ms = min.getFullYear()+"-"+String(min.getMonth()+1).padStart(2,"0")+"-"+String(min.getDate()).padStart(2,"0");
-  ["date1","date2","date3"].forEach(function(id){ var i=document.getElementById(id); if(i) i.min = ms; });
-})();
-</script>
+<script src="/assets/ye-avail.js"></script>
 </body>
 </html>
