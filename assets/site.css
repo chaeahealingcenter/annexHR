@@ -774,6 +774,6 @@ body.mood-fullday{--mood-bg:#E4EAE8;--mood-title:#20302C;--mood-accent:#2F5A50}
 .guide-list .check b{font-size:16px;line-height:1.45}
 @media (max-width:600px){.gtable{font-size:13.5px}.gtable th,.gtable td{padding:8px 6px}.gtable td:first-child{white-space:normal}}
 /* 가이드 본문 마커 하이라이트(스크롤 진입 시 형광펜) */
-mark.hl{--hl:#E6F4D2;color:inherit;background-color:transparent;background-image:linear-gradient(100deg,rgba(230,244,210,0) .6%,var(--hl) 2.6%,var(--hl) 96.4%,rgba(230,244,210,0) 98.6%);background-repeat:no-repeat;background-size:0% 74%;background-position:0 88%;padding:.04em .2em;margin:0 -.2em;border-radius:.18em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .95s cubic-bezier(.22,1,.36,1)}
+mark.hl{--hl1:#EEF7DC;--hl2:#D8F2EC;color:inherit;background-color:transparent;background-image:linear-gradient(100deg,rgba(238,247,220,0) .6%,var(--hl1) 2.6%,var(--hl1) 38%,var(--hl2) 96.4%,rgba(216,242,236,0) 98.6%);background-repeat:no-repeat;background-size:0% 74%;background-position:0 88%;padding:.04em .2em;margin:0 -.2em;border-radius:.18em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .95s cubic-bezier(.22,1,.36,1)}
 mark.hl.on{background-size:100% 74%}
 @media (prefers-reduced-motion:reduce){mark.hl{background-size:100% 74%}}
