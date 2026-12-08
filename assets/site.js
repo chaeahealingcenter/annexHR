@@ -70,10 +70,84 @@
     ms.forEach(function(m){ mo.observe(m); });
   })();
 
-  /* ── 본문 자간 보정: 마지막 줄에 몇 글자만 남으면 자간을 조금 줄여 윗줄로 끌어올림 ── */
+  /* ── 본문 자간 맞춤 ──
+     800px 미만 폭의 양쪽 정렬 문단: 어절을 끊지 않은 채 줄마다 글자 사이를 고르게 벌려 채운다(인쇄물의 글자 사이 맞춤).
+     다음 어절이 거의 들어가면 자간을 조금 줄여 끌어올린다. 넓은 문단: 마지막 줄에 몇 글자만 남으면 자간을 조금 줄여 윗줄로. */
   (function(){
     var SEL = "main p,main li,main dd,.hero p,.lead,.sub,.why p,.faq p,.who__c,.step p,.guide p,.guide li,.guide blockquote p";
-    var els = document.querySelectorAll(SEL); if(!els.length) return;
+    var NARROW = 800, MAX = 0.12, MIN = -0.05, MOBILE = 640;
+    var INL = {B:1,STRONG:1,A:1,EM:1,I:1,SMALL:1,SPAN:1};
+    var els = Array.prototype.slice.call(document.querySelectorAll(SEL)); if(!els.length) return;
+    var cv = document.createElement("canvas").getContext("2d"), fontCache;
+    function fontOf(el){ var c = getComputedStyle(el); return c.fontStyle+" "+c.fontWeight+" "+c.fontSize+" "+c.fontFamily; }
+    function width(el, text){ var k = el || "_"; var f = fontCache.get(k); if(!f){ f = fontOf(el || fontCache.get("root")); fontCache.set(k, f); } cv.font = f; return cv.measureText(text).width; }
+    /* 문단을 어절 토큰으로. 토큰 = [{t:글자들, el:인라인 요소|null}] */
+    function tokenize(el){
+      var seq = [], ok = true;
+      el.childNodes.forEach(function(n){
+        if(n.nodeType === 3){ for(var i=0;i<n.nodeValue.length;i++) seq.push({c:n.nodeValue[i], el:null}); }
+        else if(n.nodeType === 1 && INL[n.tagName] && !n.firstElementChild){ var t = n.textContent; for(var j=0;j<t.length;j++) seq.push({c:t[j], el:n}); }
+        else if(n.nodeType === 1 && n.tagName === "BR"){ seq.push({br:true}); }
+        else ok = false;
+      });
+      if(!ok) return null;
+      var toks = [], cur = null, seg = null;
+      seq.forEach(function(x){
+        if(x.br){ toks.push({br:true}); cur = null; seg = null; return; }
+        if(/\s/.test(x.c)){ cur = null; seg = null; return; }
+        if(!cur){ cur = {segs:[], chars:0}; toks.push(cur); seg = null; }
+        if(!seg || seg.el !== x.el){ seg = {t:"", el:x.el}; cur.segs.push(seg); }
+        seg.t += x.c; cur.chars++;
+      });
+      return toks;
+    }
+    function esc(t){ return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+    function renderLine(toks, ls){
+      var html = "", open = null;
+      toks.forEach(function(tok, i){
+        tok.segs.forEach(function(sg, j){
+          var sp = (j === 0 && i > 0) ? " " : "";
+          if(sg.el !== open){ if(open){ html += "</" + open.tagName.toLowerCase() + ">"; } if(sp){ html += sp; sp = ""; } open = sg.el;
+            if(open){ var c = open.cloneNode(false); c.textContent = ""; var h = c.outerHTML; html += h.slice(0, h.lastIndexOf("</")); } }
+          html += sp + esc(sg.t);
+        });
+      });
+      if(open) html += "</" + open.tagName.toLowerCase() + ">";
+      return '<span class="jl" style="letter-spacing:' + ls.toFixed(2) + 'px">' + html + "</span>";
+    }
+    function fit(el){
+      if(el.__orig === undefined) el.__orig = el.innerHTML;
+      el.innerHTML = el.__orig; el.classList.remove("jfit"); el.style.letterSpacing = "";
+      if(window.innerWidth <= MOBILE) return false;
+      var cs = getComputedStyle(el);
+      if(cs.textAlign !== "justify" || (cs.display !== "block" && cs.display !== "list-item") || el.hasAttribute("data-reveal")) return false;
+      var W = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      if(!W || W >= NARROW) return false;
+      var toks = tokenize(el); if(!toks || toks.length < 2) return false;
+      fontCache = new Map(); fontCache.set("root", el);
+      var fsz = parseFloat(cs.fontSize), sp = width(null, " "), tooWide = false;
+      toks.forEach(function(tok){ if(tok.br) return; tok.w = 0; tok.segs.forEach(function(sg){ tok.w += width(sg.el, sg.t); }); if(tok.w > W) tooWide = true; });
+      if(tooWide) return false;
+      var lines = [], cur = null;
+      toks.forEach(function(tok){
+        if(tok.br){ if(cur){ cur.forced = true; lines.push(cur); cur = null; } return; }
+        if(!cur){ cur = {toks:[tok], w:tok.w, chars:tok.chars}; return; }
+        var add = sp + tok.w, chars = cur.chars + 1 + tok.chars;
+        if(cur.w + add <= W){ cur.toks.push(tok); cur.w += add; cur.chars = chars; return; }
+        if(cur.w + add + MIN * fsz * (chars - 1) <= W){ cur.toks.push(tok); cur.w += add; cur.chars = chars; lines.push(cur); cur = null; return; }
+        lines.push(cur); cur = {toks:[tok], w:tok.w, chars:tok.chars};
+      });
+      if(cur) lines.push(cur);
+      if(lines.length < 2 || !lines.some(function(l){ return !l.forced; })) return false;
+      var html = lines.map(function(ln, i){
+        var ls = 0;
+        if((i < lines.length - 1 && !ln.forced) || ln.w > W){ ls = (W - ln.w) / Math.max(1, ln.chars - 1); ls = Math.max(MIN * fsz, Math.min(MAX * fsz, ls)); }
+        return renderLine(ln.toks, ls);
+      }).join("");
+      el.innerHTML = html; el.classList.add("jfit");
+      return true;
+    }
+    /* 넓은 문단: 고아줄 보정 */
     function info(el){
       var r = document.createRange(); r.selectNodeContents(el);
       var rs = r.getClientRects(), rows = [];
@@ -83,7 +157,7 @@
       rows.sort(function(a,b){ return a.b - b.b; });
       return { n: rows.length, last: rows.length ? rows[rows.length-1].r - rows[rows.length-1].l : 0 };
     }
-    function fix(el){
+    function orphan(el){
       el.style.letterSpacing = "";
       var s = info(el); if(s.n < 2) return;
       var w = el.clientWidth; if(!w || s.last > w * 0.3) return;
@@ -91,7 +165,7 @@
       for(var i=0;i<steps.length;i++){ el.style.letterSpacing = steps[i] + "em"; if(info(el).n < s.n) return; }
       el.style.letterSpacing = "";
     }
-    function run(){ els.forEach(fix); }
+    function run(){ els.forEach(function(el){ if(!fit(el)) orphan(el); }); }
     var t; function later(){ clearTimeout(t); t = setTimeout(run, 120); }
     if(document.fonts && document.fonts.ready) document.fonts.ready.then(run); else run();
     window.addEventListener("resize", later);

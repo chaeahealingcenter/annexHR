@@ -820,3 +820,6 @@ main p,main li,main dd,.hero p,.lead,.sub,.why p,.faq p,.who__c,.step p,.guide p
 .finder-band .finder__acts .fb2{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
 .finder-band--light .finder__acts .fb1{background:transparent;color:var(--navy);border-color:var(--line-strong)}
 .finder-band--light .finder__acts .fb2{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+.jfit{text-align:left!important;text-wrap:initial}
+.jfit .jl{display:block;white-space:nowrap}
