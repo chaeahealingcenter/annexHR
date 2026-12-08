@@ -523,7 +523,7 @@ button.talk{width:100%;border:0;cursor:pointer;font-family:inherit}
 .rev:nth-child(even){margin-top:14px}
 @media (max-width:860px){
   .revs{display:block;border-top:1px solid var(--navy);padding:0}
-  .rev{transform:none;margin:0;background:transparent;border:0;border-bottom:1px solid var(--line);box-shadow:none;padding:20px 0;gap:8px}
+  .rev,.rev:nth-child(n){transform:none;margin:0;background:transparent;border:0;border-bottom:1px solid var(--line);box-shadow:none;padding:20px 0;gap:8px}
   .rev::before{display:none}
   .rev cite{order:-1;margin:0;font-size:14px;color:var(--ink);font-weight:600}
   .rev q,.rev p{font-size:16.5px;line-height:1.75}
