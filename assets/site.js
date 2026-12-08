@@ -62,6 +62,14 @@
     });
   })();
 
+  /* ── 가이드 본문 마커 하이라이트 (형광펜 긋기) ── */
+  (function(){
+    var ms = document.querySelectorAll("mark.hl"); if(!ms.length) return;
+    if(!("IntersectionObserver" in window)){ ms.forEach(function(m){ m.classList.add("on"); }); return; }
+    var mo = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var el=e.target; setTimeout(function(){ el.classList.add("on"); }, 160); mo.unobserve(el); } }); }, {rootMargin:"0px 0px -22% 0px", threshold:0.5});
+    ms.forEach(function(m){ mo.observe(m); });
+  })();
+
   /* ── 섹션 스크롤 진입 · 태그라인 어절 리빌 ── */
   (function(){
     if(!("IntersectionObserver" in window)) return;
