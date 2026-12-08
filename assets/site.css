@@ -782,3 +782,12 @@ main p,main li,main dd,.hero p,.lead,.sub,.why p,.faq p,.who__c,.step p,.guide p
 main p,main li,main dd,.hero p,.lead,.sub,.why p,.faq p,.who__c,.step p,.guide p,.guide li,.guide blockquote p{word-break:keep-all;overflow-wrap:anywhere}
 /* 좁은 화면: 어절 단위로만 끊으면 양쪽 정렬 틈이 커져서 글자 단위로 끊는다 */
 @media (max-width:640px){main p,main li,main dd,.hero p,.lead,.sub,.why p,.faq p,.who__c,.step p,.guide p,.guide li,.guide blockquote p{word-break:normal;overflow-wrap:normal}}
+/* 가이드 목록: 카드 격자 대신 한 줄씩 구분선 목록 */
+.glist{border-top:1px solid var(--line)}
+.glist__row{display:grid;grid-template-columns:52px 1fr auto;gap:18px;align-items:baseline;padding:22px 4px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.glist__row i{font-style:normal;font-size:13px;font-weight:700;color:var(--teal);letter-spacing:.06em}
+.glist__row b{display:block;font-size:17.5px;line-height:1.45;color:var(--navy);text-align:left}
+.glist__row p{margin:6px 0 0;font-size:14.5px;color:var(--muted);line-height:1.6;text-align:left}
+.glist__row span{font-size:13.5px;font-weight:600;color:var(--teal);white-space:nowrap}
+.glist__row:hover b{color:var(--teal)}
+@media (max-width:640px){.glist__row{grid-template-columns:40px 1fr;gap:12px;padding:18px 2px}.glist__row span{display:none}}
