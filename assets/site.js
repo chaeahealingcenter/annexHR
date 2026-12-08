@@ -72,7 +72,7 @@
 
   /* ── 본문 자간 보정: 마지막 줄에 몇 글자만 남으면 자간을 조금 줄여 윗줄로 끌어올림 ── */
   (function(){
-    var SEL = ".hero p,.lead,.sub,.why p,.faq p,.who__c,.step p,.guide p,.guide li,.guide blockquote p";
+    var SEL = "main p,main li,main dd,.hero p,.lead,.sub,.why p,.faq p,.who__c,.step p,.guide p,.guide li,.guide blockquote p";
     var els = document.querySelectorAll(SEL); if(!els.length) return;
     function info(el){
       var r = document.createRange(); r.selectNodeContents(el);

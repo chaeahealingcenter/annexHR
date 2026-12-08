@@ -778,7 +778,7 @@ mark.hl{--hl1:#EEF7DC;--hl2:#D8F2EC;color:#15181E;font-weight:600;background-col
 mark.hl.on{background-size:100% 74%}
 @media (prefers-reduced-motion:reduce){mark.hl{background-size:100% 74%}}
 /* 본문 양쪽 정렬 · 마지막 줄 고아 방지(text-wrap:pretty) · 자간 보정은 site.js */
-.hero p,.lead,.sub,.why p,.faq p,.who__c,.step p,.guide p,.guide li,.guide blockquote p{text-align:justify;text-wrap:pretty}
-.hero p,.lead,.sub,.why p,.faq p,.who__c,.step p,.guide p,.guide li,.guide blockquote p{word-break:keep-all;overflow-wrap:anywhere}
+main p,main li,main dd,.hero p,.lead,.sub,.why p,.faq p,.who__c,.step p,.guide p,.guide li,.guide blockquote p{text-align:justify;text-wrap:pretty}
+main p,main li,main dd,.hero p,.lead,.sub,.why p,.faq p,.who__c,.step p,.guide p,.guide li,.guide blockquote p{word-break:keep-all;overflow-wrap:anywhere}
 /* 좁은 화면: 어절 단위로만 끊으면 양쪽 정렬 틈이 커져서 글자 단위로 끊는다 */
-@media (max-width:640px){.hero p,.lead,.sub,.why p,.faq p,.who__c,.step p,.guide p,.guide li,.guide blockquote p{word-break:normal;overflow-wrap:normal}}
+@media (max-width:640px){main p,main li,main dd,.hero p,.lead,.sub,.why p,.faq p,.who__c,.step p,.guide p,.guide li,.guide blockquote p{word-break:normal;overflow-wrap:normal}}
