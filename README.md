@@ -36,6 +36,7 @@ annexhr-site/
 ├── instructors.html           대표강사 · 자격(접힘) · 강사진 체제 → /instructors
 ├── process.html               진행 절차 · 서류 · 견적 산출 · 결제 · FAQ 12 · 운영 원칙 → /process
 ├── contact.html               문의 폼 (다른 페이지에서 고른 과정이 자동으로 채워짐) → /contact
+├── guide/                     담당자 가이드(검색용 칼럼) → /guide/ · index.html 목록 + 글 5편(team-building-types · public-workshop-plan · small-team-building · how-to-book-instructor · org-culture-program)
 ├── year-end.html              송년회·신년회 (기존 페이지, 링크만 수정) → /year-end
 ├── privacy.html               개인정보처리방침 → /privacy
 ├── annexhr-brochure.pdf       소개서 2쪽
@@ -72,6 +73,10 @@ GitHub Pages 는 `.html` 없는 주소도 그대로 열어 줍니다 (2026-12-02
 | GA4 켜기 | `assets/config.js` 의 `GA_ID` 에 측정 ID 를 넣습니다. 이벤트: `generate_lead`(폼 제출), `brochure_download`, `tel_click`, `talk_click` |
 
 새 사례 페이지를 만들 때는 `cases/ksa.html` 을 복사해 내용만 바꾸고, `cases/index.html` 카드에 링크를 더하고, `sitemap.xml` 에 주소를 추가합니다.
+
+## 1-1. 가이드(칼럼) 글 추가
+
+원고는 `../annexhr-blog/guide/NN_제목.md` 양식(머리에 제안 URL·받는 검색어·title·description, `---` 아래 본문, `## 자주 묻는 질문` 아래 `**Q. …**` 3개, `**함께 보기**` 링크 목록, `**문의**` 한 줄). 생성기(scratchpad의 guide.js: md → `guide/<slug>.html` + 목록 `guide/index.html`, BreadcrumbList·FAQPage·Article JSON-LD 자동)를 돌린 뒤 sitemap.xml 에 주소를 추가한다. 생성기가 없으면 `guide/team-building-types.html` 을 복사해 본문(`<article class="guide">`)·FAQ·JSON-LD 를 손으로 바꾼다. 규칙: 제목 앞머리는 구글 자동완성에 뜨는 검색어, 금액 숫자 없음, 사례 링크 2~3개, 줄표 없음, 끝에 /contact.
 
 ## 2. 다른 페이지에서 문의 폼으로 넘기기
 
