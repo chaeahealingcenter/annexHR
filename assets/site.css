@@ -740,7 +740,7 @@ body.mood-fullday{--mood-bg:#E4EAE8;--mood-title:#20302C;--mood-accent:#2F5A50}
 .fd__q{font-size:clamp(18px,2.2vw,22px);font-weight:600;letter-spacing:-.02em;margin:0 0 16px}
 .fd__opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media (max-width:560px){.fd__opts{grid-template-columns:1fr}}
-.fd__opt{font-family:inherit;text-align:left;background:var(--white);border:1px solid var(--line-strong);border-radius:var(--radius-sm);padding:14px 16px;cursor:pointer;display:flex;flex-direction:column;gap:3px;transition:border-color .2s,background .2s}
+.fd__opt{font-family:inherit;text-align:left;background:var(--white);border:1px solid var(--line-strong);border-radius:0;padding:14px 16px;cursor:pointer;display:flex;flex-direction:column;gap:3px;transition:border-color .2s,background .2s}
 .fd__opt b{font-size:15.5px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
 .fd__opt span{font-size:13.5px;color:var(--muted);line-height:1.5}
 .fd__opt:hover{border-color:var(--navy);background:#F7F8FA}
