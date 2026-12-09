@@ -79,7 +79,7 @@
 
     if(ans.time === "180"){
       r.fmt = "컬러 보드게임"; r.code = "GME-101"; r.name = "레인보우 프리즘"; r.url = "/programs/boardgame#GME-101";
-      r.why = "컬러로 성향을 확인한 뒤 보드게임으로 섞입니다. 경쟁과 협력이 같이 들어가 조용한 조직도 움직입니다.";
+      r.why = "컬러로 성격 유형을 확인한 뒤 보드게임으로 소통합니다. 경쟁과 협력이 같이 들어가 조용한 조직도 움직입니다.";
       r.spec = "180분 · 12~100명 · 조별 6~8명"; r.pack = "워크시트 포함, 제작물 없음";
       if(nHi > 100){ r.price = "100명을 넘으면 교실을 나눠 진행합니다. 견적서로 안내드립니다"; }
       else { var g1 = cost("game", 0.5, nLo), g2 = cost("game", 0.5, nHi); r.price = won2(nLo, g1, nHi, g2); }
