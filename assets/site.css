@@ -78,10 +78,12 @@ img{max-width:100%;display:block}
   cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease;
 }
 .btn:active{transform:translateY(1px)}
-.btn--white{background:var(--white);color:var(--navy);border-color:var(--white)}
-.btn--white:hover{background:var(--navy);color:var(--white);border-color:var(--white)}
-.btn--ghost{background:transparent;color:#DFE4EC;border-color:var(--navy-line)}
-.btn--ghost:hover{background:#DFE4EC;color:var(--navy);border-color:#DFE4EC}
+/* 어두운 배경용 버튼: 히어로 필과 같은 반투명 글래스, 호버 시 1.05배 */
+.btn--white{background:rgba(255,255,255,.2);color:#fff;border-color:rgba(255,255,255,.5);backdrop-filter:blur(12px) saturate(1.3);-webkit-backdrop-filter:blur(12px) saturate(1.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.btn--white:hover{background:rgba(255,255,255,.32);border-color:rgba(255,255,255,.8);transform:scale(1.05)}
+.btn--ghost{background:rgba(255,255,255,.07);color:#E3E9F3;border-color:#5B6E8E;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.btn--ghost:hover{background:rgba(255,255,255,.14);color:#fff;border-color:#8FA2C2;transform:scale(1.05)}
+.btn--white:active,.btn--ghost:active{transform:scale(1.02)}
 .btn--navy{background:var(--navy);color:var(--white);border-color:var(--navy)}
 .btn--navy:hover{background:var(--white);color:var(--navy);border-color:var(--navy)}
 .btn--outline{background:transparent;color:var(--navy);border-color:var(--line-strong)}
