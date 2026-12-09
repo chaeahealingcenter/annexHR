@@ -116,6 +116,7 @@
       return '<span class="jl" style="letter-spacing:' + ls.toFixed(2) + 'px">' + html + "</span>";
     }
     function fit(el){
+      if(el.hasAttribute("data-reveal")) return true; /* 어절 리빌 문단은 손대지 않음(innerHTML을 다시 쓰면 관찰 중이던 span이 떨어져 나감) */
       if(el.__orig === undefined) el.__orig = el.innerHTML;
       el.innerHTML = el.__orig; el.classList.remove("jfit"); el.style.letterSpacing = "";
       if(window.innerWidth <= MOBILE) return false;
