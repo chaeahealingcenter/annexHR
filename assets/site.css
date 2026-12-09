@@ -75,17 +75,17 @@ img{max-width:100%;display:block}
   display:inline-flex;align-items:center;justify-content:center;gap:7px;
   font-family:inherit;font-size:15px;font-weight:500;letter-spacing:-.01em;
   padding:14px 26px;border-radius:var(--radius-sm);border:1px solid transparent;
-  cursor:pointer;transition:background .3s cubic-bezier(.22,1,.36,1),color .3s cubic-bezier(.22,1,.36,1),border-color .3s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1);
+  cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease;
 }
 .btn:active{transform:translateY(1px)}
 .btn--white{background:var(--white);color:var(--navy);border-color:var(--white)}
-.btn--white:hover{background:#EAEDF3}
+.btn--white:hover{background:var(--navy);color:var(--white);border-color:var(--white)}
 .btn--ghost{background:transparent;color:#DFE4EC;border-color:var(--navy-line)}
-.btn--ghost:hover{border-color:#7386A3;color:#fff}
+.btn--ghost:hover{background:#DFE4EC;color:var(--navy);border-color:#DFE4EC}
 .btn--navy{background:var(--navy);color:var(--white);border-color:var(--navy)}
-.btn--navy:hover{background:var(--navy-2)}
+.btn--navy:hover{background:var(--white);color:var(--navy);border-color:var(--navy)}
 .btn--outline{background:transparent;color:var(--navy);border-color:var(--line-strong)}
-.btn--outline:hover{border-color:var(--navy);background:#F7F8FA}
+.btn--outline:hover{background:var(--navy);color:var(--white);border-color:var(--navy)}
 .btn--sm{padding:10px 18px;font-size:14px}
 .btn--full{width:100%}
 
@@ -272,7 +272,7 @@ img{max-width:100%;display:block}
 .tabbtn[aria-selected="true"]{color:#fff;border-bottom-color:#B7ADD1}
 .tabbar{border-radius:var(--radius)}
 .mood .btn--navy{background:#2B2F4A;border-color:#2B2F4A}
-.mood .btn--navy:hover{background:#373C5D;border-color:#373C5D}
+.mood .btn--navy:hover{background:var(--white);color:#2B2F4A;border-color:var(--white)}
 .panel[hidden]{display:none}
 .panel{display:flex;flex-direction:column;gap:24px;animation:fade .45s ease}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -386,11 +386,14 @@ button.talk{width:100%;border:0;cursor:pointer;font-family:inherit}
   opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1)}
 .fab.on{opacity:1;transform:none;pointer-events:auto}
 .fab a{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;font-size:14.5px;font-weight:600;
-  box-shadow:0 4px 14px rgba(20,30,50,.18);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+  box-shadow:0 4px 14px rgba(20,30,50,.18);transition:transform .2s ease,background .2s ease,color .2s ease,border-color .2s ease}
 .fab a:hover{transform:translateY(-2px)}
 .fab__talk{background:#03C75A;color:#fff}
 .fab__tel{background:#fff;color:#22314B;border:1px solid #D2D7DE}
 .fab__ask{background:#22314B;color:#fff}
+.fab__talk:hover{background:#fff;color:#03C75A;box-shadow:inset 0 0 0 1px #03C75A}
+.fab__tel:hover{background:#22314B;color:#fff;border-color:#22314B}
+.fab__ask:hover{background:#fff;color:#22314B;box-shadow:inset 0 0 0 1px #22314B}
 .fixbar .fixbar__talk{background:#03C75A;border-color:#03C75A;color:#fff}
 @media (max-width:760px){.fab{display:none}.fixbar{grid-template-columns:1fr 1fr 1.5fr!important}}
 @media (prefers-reduced-motion:reduce){.fab{transition:none}}
@@ -634,7 +637,7 @@ body.mood-fullday{--mood-bg:#E4EAE8;--mood-title:#20302C;--mood-accent:#2F5A50}
 .mood .panel{animation:none}
 .mood h1.mh{color:var(--mood-title);font-size:clamp(24px,3.4vw,36px);font-weight:600;letter-spacing:-.035em;line-height:1.35}
 .mood .btn--navy{background:var(--mood-accent);border-color:var(--mood-accent)}
-.mood .btn--navy:hover{filter:brightness(1.12)}
+.mood .btn--navy:hover{background:var(--white);color:var(--mood-accent);border-color:var(--white)}
 
 /* 담은 과정 표시줄 */
 .cartbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.95);border-radius:var(--radius);padding:12px 16px;font-size:14px;color:var(--mood-title)}
