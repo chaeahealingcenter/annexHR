@@ -169,7 +169,7 @@ npx -y serve -l 5500 .
 
 1. 구글 드라이브에서 **새 스프레드시트** 생성
 2. **확장 프로그램 → Apps Script** → `scripts/form-handler.gs` 내용을 전부 붙여넣기
-3. 맨 위 `NOTIFY_TO` 확인 — 기본값이 `chaeahealingcenter@gmail.com, annexhredu@gmail.com` (둘 다 수신, 대표 결정). **스프레드시트와 Apps Script는 워크스페이스를 쓰는 채아 계정(chaeahealingcenter@gmail.com)으로 만드세요** — 실행 계정이 메일 발신자가 됩니다.
+3. 맨 위 `NOTIFY_TO` 확인 — 기본값이 `chaeahealingcenter@gmail.com, edu@annexhr.co.kr` (둘 다 수신, 대표 결정). **스프레드시트와 Apps Script는 워크스페이스를 쓰는 채아 계정(chaeahealingcenter@gmail.com)으로 만드세요** — 실행 계정이 메일 발신자가 됩니다.
 4. **배포 → 새 배포 → 유형: 웹 앱**
    - 실행 계정: **나**
    - 액세스 권한: **모든 사용자** ← 이게 아니면 폼이 안 됩니다

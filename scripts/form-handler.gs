@@ -17,7 +17,7 @@
  * 비용 0원. 하루 메일 100통까지 (일반 Gmail 계정 기준).
  */
 
-var NOTIFY_TO = 'chaeahealingcenter@gmail.com, annexhredu@gmail.com';   // ← 문의를 받을 주소 (쉼표로 여러 개)
+var NOTIFY_TO = 'chaeahealingcenter@gmail.com, edu@annexhr.co.kr';   // ← 문의를 받을 주소 (쉼표로 여러 개)
 var SHEET_NAME = '문의';
 
 function doPost(e) {

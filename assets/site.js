@@ -4,7 +4,7 @@
 (function(){
   "use strict";
 
-  var CONTACT = "0507-1431-7305 · annexhredu@gmail.com";
+  var CONTACT = "0507-1431-7305 · edu@annexhr.co.kr";
   var CART_KEY = "annex_cart";
 
   /* ── 설정 (assets/config.js) ── */
