@@ -340,8 +340,10 @@
   /* ── 연락처 자동 하이픈 ── */
   var tel = document.getElementById("tel");
   if(tel) tel.addEventListener("input", function(){
-    var v = tel.value.replace(/\D/g,"").slice(0,11);
-    var head = v.indexOf("02") === 0 ? 2 : 3;
+    var v = tel.value.replace(/\D/g,"");
+    var safe = /^050\d/.test(v);          // 0507 같은 안심번호는 앞 4자리, 최대 12자리
+    v = v.slice(0, safe ? 12 : 11);
+    var head = safe ? 4 : v.indexOf("02") === 0 ? 2 : 3;
     if(v.length <= head){ tel.value = v; return; }
     var rest = v.slice(head);
     tel.value = rest.length > 4 ? v.slice(0, head) + "-" + rest.slice(0, rest.length - 4) + "-" + rest.slice(-4) : v.slice(0, head) + "-" + rest;
