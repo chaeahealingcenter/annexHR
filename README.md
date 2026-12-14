@@ -36,7 +36,7 @@ annexhr-site/
 ├── instructors.html           대표강사 · 자격(접힘) · 강사진 체제 → /instructors
 ├── process.html               진행 절차 · 서류 · 견적 산출 · 결제 · FAQ 12 · 운영 원칙 → /process
 ├── contact.html               문의 폼 (다른 페이지에서 고른 과정이 자동으로 채워짐) → /contact
-├── guide/                     담당자 가이드(검색용 칼럼) → /guide/ · index.html 목록 + 글 5편(team-building-types · public-workshop-plan · small-team-building · how-to-book-instructor · org-culture-program)
+├── guide/                     담당자 가이드(검색용 칼럼) → /guide/ · index.html 목록 + 글 6편(team-building-types · public-workshop-plan · small-team-building · how-to-book-instructor · org-culture-program · new-year-program)
 ├── year-end.html              송년회·신년회 (기존 페이지, 링크만 수정) → /year-end
 ├── privacy.html               개인정보처리방침 → /privacy
 ├── annexhr-brochure.pdf       소개서 2쪽
