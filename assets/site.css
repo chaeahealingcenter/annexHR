@@ -845,3 +845,16 @@ main p,main li,main dd,.hero p,.lead,.sub,.why p,.faq p,.who__c,.step p,.guide p
 
 .jfit{text-align:left!important;text-wrap:initial}
 .jfit .jl{display:block;white-space:nowrap}
+
+/* 교육 후 서류 견본 (ai#docs) */
+.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.docs figure{display:flex;flex-direction:column;gap:12px;margin:0}
+.docs img{display:block;width:100%;height:auto;border:1px solid var(--line);background:#fff}
+.docs figcaption{font-size:14.5px;color:var(--muted);line-height:1.7}
+.docs figcaption b{display:block;font-size:16px;color:var(--ink);font-weight:600;margin-bottom:2px}
+.docs-rule{border-top:1px solid var(--ink);margin:0}
+.docs-rule>div{display:grid;grid-template-columns:160px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.docs-rule dt{font-weight:600;font-size:15px}
+.docs-rule dd{margin:0;font-size:15px;color:var(--muted);line-height:1.7}
+@media (max-width:900px){.docs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:6px}
+.docs figure{flex:0 0 74%;scroll-snap-align:start}.docs-rule>div{grid-template-columns:1fr;gap:4px}}
