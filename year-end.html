@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="아넥스HR교육원">
 <meta property="og:title" content="기업 송년회 프로그램 · 신년회 워크숍 | 아넥스HR교육원">
-<meta property="og:description" content="술 대신 서로를 알아가는 2시간. 구성 4가지와 인원별 금액표를 확인하세요.">
+<meta property="og:description" content="서로를 알아가는 2시간. 구성 4가지와 인원별 금액표를 확인하세요.">
 <meta property="og:url" content="https://annexhr.co.kr/year-end">
 <meta property="og:image" content="https://annexhr.co.kr/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -241,6 +241,13 @@ td.per{color:var(--teal);font-weight:600}
 {"@type":"Question","name":"신년회나 시무식에도 할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"가능합니다. 1~2월에는 명리 조향을 많이 찾으십니다. 만세력으로 각자의 오행 분포를 확인하고 부족한 기운을 보완하는 향을 골라 향수를 만듭니다."}}
 ]}
 </script>
+<style>
+.hero{position:relative;overflow:hidden;background:#141E34}
+.hero .wrap{position:relative;z-index:2}
+#heroMotion,#heroSnow{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#heroSnow{z-index:1}
+.hero.mesh-fallback{background:radial-gradient(60% 55% at 22% 0%,rgba(41,199,143,.38),transparent 70%),radial-gradient(55% 50% at 66% 0%,rgba(56,122,250,.40),transparent 70%),linear-gradient(#141E34,#0D1526)}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -258,10 +265,10 @@ td.per{color:var(--teal);font-weight:600}
 </div></header>
 
 <main id="main">
-<section class="hero"><div class="wrap">
+<section class="hero"><canvas id="heroMotion" aria-hidden="true"></canvas><canvas id="heroSnow" aria-hidden="true"></canvas><div class="wrap">
   <div class="stack g16">
     <p class="hero__eyebrow" data-season-ye>2026 송년회 · 2027 신년회 일정 접수 중</p>
-    <h1>기업 송년회·신년회 프로그램,<br><span>술 대신 서로를 알아가는 2시간</span></h1>
+    <h1>기업 송년회·신년회 프로그램,<br><span>서로를 알아가는 2시간</span></h1>
     <p class="lead">컬러와 명리로 서로의 성향을 확인하고 그 결과로 향수를 만들어 가져갑니다.<br>출강은 12명부터 150명까지 가능합니다. 13명 이하 팀은 원주 센터 방문도 선택하실 수 있습니다.</p>
     <p class="hero__avail" data-ye-avail hidden></p>
     <div class="hero__cta">
@@ -603,5 +610,7 @@ wcs_add["wa"] = "2c49e708ffb0ba";
 if(window.wcs){ wcs_do(); }
 </script>
 <script src="/assets/ye-avail.js"></script>
+<script src="/assets/motion-mesh.js"></script>
+<script src="/assets/motion-snow.js"></script>
 </body>
 </html>

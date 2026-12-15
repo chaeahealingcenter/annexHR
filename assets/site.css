@@ -858,3 +858,8 @@ main p,main li,main dd,.hero p,.lead,.sub,.why p,.faq p,.who__c,.step p,.guide p
 .docs-rule dd{margin:0;font-size:15px;color:var(--muted);line-height:1.7}
 @media (max-width:900px){.docs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:6px}
 .docs figure{flex:0 0 74%;scroll-snap-align:start}.docs-rule>div{grid-template-columns:1fr;gap:4px}}
+
+/* 하위 페이지 첫 화면 원형이 천천히 움직임 */
+.phero::after{animation:pheroDrift 14s ease-in-out infinite alternate;will-change:transform}
+@keyframes pheroDrift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-9%,8%) scale(1.07)}100%{transform:translate(-16%,2%) scale(.95)}}
+@media (prefers-reduced-motion:reduce){.phero::after{animation:none}}
