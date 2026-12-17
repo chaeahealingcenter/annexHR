@@ -170,7 +170,7 @@
           '<a class="btn btn--outline" href="' + r.url + '">프로그램 자세히</a>' +
           '<button type="button" class="fd__again">다시 하기</button>' +
         '</div>' +
-        '<p class="cap">사이트 금액표 기준 추정이며 수도권 출장비(5~8만원)와 보조강사 비용이 들어 있습니다. 정확한 금액은 견적서로 보내드립니다. 문의 폼에 이 결과가 그대로 채워집니다.</p>' +
+        '<p class="cap">사이트 금액표 기준 추정이며 수도권 출장비(5~8만원)와 보조강사 비용이 들어 있습니다. 정확한 금액은 견적서로 보내 드립니다. 문의 폼에 이 결과가 그대로 채워집니다.</p>' +
       '</div>';
     host.querySelector(".fd__again").addEventListener("click", function(){ ans = {}; step = 0; render(); });
   }
