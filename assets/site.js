@@ -256,7 +256,7 @@
   document.querySelectorAll("[data-fmt]").forEach(function(a){ a.addEventListener("click", function(){ choose(fmtRadios, a.dataset.fmt, "fmtChips"); }); });
   document.querySelectorAll("[data-pack]").forEach(function(a){ a.addEventListener("click", function(){ choose(packRadios, a.dataset.pack, "packChips"); }); });
 
-  /* 다른 페이지에서 넘어온 선택: /contact?fmt=…&pack=…&course=…&people=…&time=… */
+  /* 다른 페이지에서 넘어온 선택: /contact?fmt=…&pack=…&course=…&people=…&time=…&memo=… */
   (function(){
     var q = {};
     location.search.replace(/^\?/, "").split("&").forEach(function(kv){
@@ -274,7 +274,9 @@
     if(q.course && cart.indexOf(q.course) === -1) cart.push(q.course);
     if(courseInput && cart.length){ courseInput.value = cart.join(" + "); flash(courseInput.closest(".f")); }
     writeCart(cart);
-    if(q.fmt || q.course || q.pack || q.people || q.area || location.hash === "#inquiry"){
+    var memoEl = document.getElementById("memo");
+    if(q.memo && memoEl && !memoEl.value.trim()){ memoEl.value = q.memo; flash(memoEl.closest(".f")); }
+    if(q.fmt || q.course || q.pack || q.people || q.area || q.memo || location.hash === "#inquiry"){
       var sec = document.getElementById("inquiry");
       if(sec) setTimeout(function(){
         /* 즉시 이동 (CSS smooth 는 잠시 끈다) — 헤더 높이만큼 위를 남긴다 */
