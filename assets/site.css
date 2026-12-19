@@ -817,7 +817,7 @@ body.mood-fullday{--mood-bg:#E4EAE8;--mood-title:#20302C;--mood-accent:#2F5A50}
 @media (max-width:600px){.gtable{font-size:13.5px}.gtable th,.gtable td{padding:8px 6px}.gtable td:first-child{white-space:normal}}
 /* 가이드 본문 마커 하이라이트(스크롤 진입 시 형광펜) */
 mark.hl{--hl1:#EEF7DC;--hl2:#D8F2EC;color:#15181E;font-weight:600;background-color:transparent;background-image:linear-gradient(100deg,rgba(238,247,220,0) .6%,var(--hl1) 2.6%,var(--hl1) 38%,var(--hl2) 96.4%,rgba(216,242,236,0) 98.6%);background-repeat:no-repeat;background-size:0% 74%;background-position:0 88%;padding:.04em .2em;margin:0 -.2em;border-radius:.18em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .95s cubic-bezier(.22,1,.36,1)}
-mark.hl.on{background-size:100% 74%}
+mark.hl.on,.hl-on mark.hl{background-size:100% 74%}
 @media (prefers-reduced-motion:reduce){mark.hl{background-size:100% 74%}}
 /* 본문 양쪽 정렬 · 마지막 줄 고아 방지(text-wrap:pretty) · 자간 보정은 site.js */
 main p,main li,main dd,.hero p,.lead,.sub,.why p,.faq p,.who__c,.step p,.guide p,.guide li,.guide blockquote p{text-align:justify;text-wrap:pretty}
@@ -863,3 +863,10 @@ main p,main li,main dd,.hero p,.lead,.sub,.why p,.faq p,.who__c,.step p,.guide p
 .phero::after{animation:pheroDrift 14s ease-in-out infinite alternate;will-change:transform}
 @keyframes pheroDrift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-9%,8%) scale(1.07)}100%{transform:translate(-16%,2%) scale(.95)}}
 @media (prefers-reduced-motion:reduce){.phero::after{animation:none}}
+
+/* 인쇄·PDF 저장 */
+@media print{
+  mark.hl{background-size:100% 74%!important;transition:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .fixbar,.fab,.skip,.burger{display:none!important}
+  .tldr,.gtable tr,.faq details{break-inside:avoid}
+}

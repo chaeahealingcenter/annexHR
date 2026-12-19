@@ -62,12 +62,16 @@
     });
   })();
 
-  /* ── 가이드 본문 마커 하이라이트 (형광펜 긋기) ── */
+  /* ── 가이드 본문 마커 하이라이트 (형광펜 긋기) ──
+     자간 맞춤이 문단 innerHTML을 다시 쓰면 mark 요소가 바뀌므로, mark가 아니라 그 문단(부모 블록)을 관찰해 문단에 hl-on을 붙인다 */
   (function(){
-    var ms = document.querySelectorAll("mark.hl"); if(!ms.length) return;
-    if(!("IntersectionObserver" in window)){ ms.forEach(function(m){ m.classList.add("on"); }); return; }
-    var mo = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var el=e.target; setTimeout(function(){ el.classList.add("on"); }, 160); mo.unobserve(el); } }); }, {rootMargin:"0px 0px -22% 0px", threshold:0.5});
-    ms.forEach(function(m){ mo.observe(m); });
+    var ps = []; document.querySelectorAll("mark.hl").forEach(function(m){ var p = m.parentElement; if(p && ps.indexOf(p) < 0) ps.push(p); });
+    if(!ps.length) return;
+    function on(p){ p.classList.add("hl-on"); }
+    window.addEventListener("beforeprint", function(){ ps.forEach(on); });
+    if(!("IntersectionObserver" in window)){ ps.forEach(on); return; }
+    var mo = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var el = e.target; setTimeout(function(){ on(el); }, 160); mo.unobserve(el); } }); }, {rootMargin:"0px 0px -15% 0px", threshold:0});
+    ps.forEach(function(p){ mo.observe(p); });
   })();
 
   /* ── 본문 자간 맞춤 ──
