@@ -876,3 +876,8 @@ main p,main li,main dd,.hero p,.lead,.sub,.why p,.faq p,.who__c,.step p,.guide p
 .ailog li{display:grid;grid-template-columns:5.2em 1fr;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.6}
 .ailog time{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (max-width:640px){.ailog li{grid-template-columns:4.4em 1fr;gap:10px;font-size:15px}}
+.ailog--plain li{grid-template-columns:1fr}
+.ailog--k li{grid-template-columns:7.4em 1fr}
+.ailog--k b{font-size:13.5px;font-weight:600;color:var(--teal);padding-top:2px;white-space:nowrap}
+.ailog--k p{margin:0}.ailog--k p+p{margin-top:6px}
+@media (max-width:640px){.ailog--k li{grid-template-columns:1fr;gap:4px}}
