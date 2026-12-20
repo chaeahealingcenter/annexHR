@@ -91,6 +91,63 @@
 .fbk__c p{margin:0;font-size:15.5px;line-height:1.8;color:#DCE3EE;text-align:left!important}
 .fbk__c p::before{content:"> ";font-family:ui-monospace,Consolas,monospace;color:#9DB6D8}
 @media (max-width:900px){.fbk__list{grid-template-columns:1fr}.fbk__list li:nth-child(odd){border-right:0}.fbk__list li{padding:14px 16px 14px 6px;gap:10px}.fbk__bar span:last-child{display:none}}</style>
+<style id="glass">
+/* ── AI 페이지 전용: 수정처럼 투명한 유리 메뉴 ──
+   1200px 이상: 왼쪽에 떠 있는 유리 사이드바 / 그 아래: 위에 붙는 유리 바 */
+body.mood-ai{--glass-ink:#232A44;--glass-line:rgba(35,42,68,.12)}
+/* 유리가 비칠 수 있게 히어로 뒤에 옅은 빛 두 줄기 */
+body.mood-ai .phero--mood{background:
+  radial-gradient(60% 90% at 6% 20%,rgba(150,205,230,.55),transparent 60%),
+  radial-gradient(40% 70% at 18% 95%,rgba(200,190,240,.5),transparent 65%),
+  var(--mood-bg)}
+
+/* 공통 유리 질감 */
+/* 블러는 ::before 층에 건다. .hdr 자체에 걸면 안의 position:fixed 모바일 메뉴가 바 높이에 갇힌다 */
+body.mood-ai .hdr{color:var(--glass-ink);background:transparent}
+body.mood-ai .hdr::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(155deg,rgba(255,255,255,.62),rgba(255,255,255,.26));
+  -webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);
+  border-bottom:1px solid rgba(255,255,255,.7);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 1px 0 var(--glass-line);
+}
+body.mood-ai .logo__mk{background:var(--glass-ink);color:#fff}
+body.mood-ai .nav a{color:rgba(35,42,68,.7)}
+body.mood-ai .nav a:hover,body.mood-ai .nav a.is-cur{color:var(--glass-ink);border-bottom-color:var(--glass-ink)}
+body.mood-ai .hdr .btn--white{background:var(--glass-ink);border-color:var(--glass-ink);color:#fff}
+body.mood-ai .hdr .btn--white:hover{background:transparent;color:var(--glass-ink)}
+body.mood-ai .burger{border-color:rgba(35,42,68,.35);color:var(--glass-ink)}
+
+@media (max-width:900px){
+  body.mood-ai .nav.open{background:rgba(236,239,246,.72);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border-top:1px solid rgba(255,255,255,.7)}
+  body.mood-ai .nav.open a{color:var(--glass-ink);border-bottom-color:var(--glass-line)}
+}
+
+/* 넓은 화면: 왼쪽 유리 사이드바 */
+@media (min-width:1200px){
+  body.mood-ai{--side:212px;--side-gap:14px}
+  body.mood-ai .hdr{position:fixed;top:var(--side-gap);bottom:var(--side-gap);left:var(--side-gap);width:var(--side)}
+  body.mood-ai .hdr::before{border:1px solid rgba(255,255,255,.75);border-radius:10px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 1px 0 0 rgba(255,255,255,.5),0 0 0 1px var(--glass-line)}
+  body.mood-ai .hdr .wrap{flex-direction:column;align-items:stretch;gap:0;height:100%;max-width:none;padding:24px 18px 20px}
+  body.mood-ai .nav{flex-direction:column;gap:0;margin:34px 0 0}
+  body.mood-ai .nav a{font-size:15px;padding:12px 2px;border-bottom:1px solid var(--glass-line)}
+  body.mood-ai .nav a:first-child{border-top:1px solid var(--glass-line)}
+  body.mood-ai .nav a:hover,body.mood-ai .nav a.is-cur{border-bottom-color:var(--glass-line);font-weight:600}
+  body.mood-ai .nav a.is-cur::after{content:" ←";font-weight:400;opacity:.5}
+  /* 오른쪽 아래 빠른 연락 3개를 사이드바 아래쪽에 붙인다 (사이드바의 '교육 문의'는 '빠른 문의'와 겹쳐서 숨김) */
+  body.mood-ai .hdr .btn{display:none}
+  body.mood-ai .fab{left:calc(var(--side-gap) + 18px);right:auto;bottom:calc(var(--side-gap) + 20px);width:calc(var(--side) - 36px);
+    align-items:stretch;opacity:1;transform:none;pointer-events:auto;transition:none}
+  body.mood-ai .fab a{justify-content:center;height:42px;padding:0 10px;font-size:14px;box-shadow:none}
+  body.mood-ai .fab a:hover{transform:none}
+  body.mood-ai .fab__tel{background:rgba(255,255,255,.55);border-color:rgba(35,42,68,.18)}
+  /* 위 규칙이 기본 hover 배경보다 우선해서 흰 글자만 남던 문제: hover 때 남색 배경을 다시 지정 */
+  body.mood-ai .fab__tel:hover{background:var(--glass-ink);border-color:var(--glass-ink);color:#fff}
+  /* 본문이 유리 밑에 깔리지 않도록, 필요한 만큼만 오른쪽으로 */
+  body.mood-ai main .wrap,body.mood-ai .ftr .wrap{padding-left:max(20px,calc(var(--side) + var(--side-gap)*2 + 24px - (100vw - var(--wrap))/2))}
+  html:has(body.mood-ai){scroll-padding-top:24px}
+}
+</style>
 </head>
 <body class="mood-ai">
 <a class="skip" href="#main">본문 바로가기</a>
