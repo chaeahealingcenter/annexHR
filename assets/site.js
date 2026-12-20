@@ -121,8 +121,10 @@
     }
     function fit(el){
       if(el.hasAttribute("data-reveal")) return true; /* 어절 리빌 문단은 손대지 않음(innerHTML을 다시 쓰면 관찰 중이던 span이 떨어져 나감) */
-      if(el.__orig === undefined) el.__orig = el.innerHTML;
-      el.innerHTML = el.__orig; el.classList.remove("jfit"); el.style.letterSpacing = "";
+      /* 다른 스크립트(ye-avail.js 등)가 나중에 내용을 채웠으면 그 내용을 원본으로 다시 잡는다.
+         예전엔 첫 실행 때 빈 내용을 원본으로 기억해 두었다가, 모바일 주소창이 접히며 resize가 나면 비워 버렸다 */
+      if(el.__orig === undefined || el.innerHTML !== el.__out) el.__orig = el.innerHTML;
+      el.innerHTML = el.__orig; el.__out = el.innerHTML; el.classList.remove("jfit"); el.style.letterSpacing = "";
       if(window.innerWidth <= MOBILE) return false;
       var cs = getComputedStyle(el);
       if(cs.textAlign !== "justify" || (cs.display !== "block" && cs.display !== "list-item") || el.hasAttribute("data-reveal")) return false;
@@ -149,7 +151,7 @@
         if((i < lines.length - 1 && !ln.forced) || ln.w > W){ ls = (W - ln.w) / Math.max(1, ln.chars - 1); ls = Math.max(MIN * fsz, Math.min(MAX * fsz, ls)); }
         return renderLine(ln.toks, ls);
       }).join("");
-      el.innerHTML = html; el.classList.add("jfit");
+      el.innerHTML = html; el.__out = el.innerHTML; el.classList.add("jfit");
       return true;
     }
     /* 넓은 문단: 고아줄 보정 */
