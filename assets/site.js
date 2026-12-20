@@ -218,7 +218,8 @@
   if(yr) yr.textContent = Y;
   document.querySelectorAll("[data-season]").forEach(function(el){
     var nq = Qn === 4 ? 1 : Qn + 1, ny = Qn === 4 ? Y + 1 : Y;
-    el.textContent = Y + " " + Qn + "분기 · " + ny + " " + nq + "분기 일정 접수 중";
+    /* 분기 마지막 달(3·6·9·12월)에는 이번 분기를 빼고 다음 분기만 */
+    el.textContent = M % 3 === 0 ? ny + " " + nq + "분기 일정 접수 중" : Y + " " + Qn + "분기 · " + ny + " " + nq + "분기 일정 접수 중";
   });
   document.querySelectorAll("[data-season-ye]").forEach(function(el){
     el.textContent = M >= 9 ? Y + " 송년회 · " + (Y + 1) + " 신년회 일정 접수 중"
